@@ -91,7 +91,7 @@ describe('Next.js Gateway Proxy, Rate Limiter, & JWT Validation', () => {
 
     const res = proxy(req);
     expect(res.status).toBe(401);
-    expect(res.headers.get('X-Gateway')).toBe('0006-UCP2PWS-Proxy');
+    expect(res.headers.get('X-Gateway')).toBe('0006-FanaPOS-PWS-Proxy');
 
     const body = await res.json();
     expect(body.success).toBe(false);

@@ -16,7 +16,7 @@ function applyGatewayHeaders(
   response: NextResponse,
   rateInfo: { limit: number; remaining: number; resetAt: number }
 ) {
-  response.headers.set('X-Gateway', '0006-UCP2PWS-Proxy');
+  response.headers.set('X-Gateway', '0006-FanaPOS-PWS-Proxy');
   response.headers.set('X-RateLimit-Limit', String(rateInfo.limit));
   response.headers.set('X-RateLimit-Remaining', String(rateInfo.remaining));
   response.headers.set(
@@ -65,7 +65,7 @@ export function proxy(request: NextRequest) {
   }
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-gateway-forwarded', '0006-UCP2PWS-Proxy');
+  requestHeaders.set('x-gateway-forwarded', '0006-FanaPOS-PWS-Proxy');
 
   if (!isPublicGatewayRoute(pathname)) {
     const token = extractBearerToken(request.headers.get('authorization'));

@@ -25,7 +25,7 @@ async function forwardToBackend(
   const gatewayUserRole = request.headers.get('x-gateway-user-role');
   if (gatewayUserId) forwardHeaders.set('X-Gateway-User-Id', gatewayUserId);
   if (gatewayUserRole) forwardHeaders.set('X-Gateway-User-Role', gatewayUserRole);
-  forwardHeaders.set('X-Gateway-Forwarded', '0006-UCP2PWS-Proxy');
+  forwardHeaders.set('X-Gateway-Forwarded', '0006-FanaPOS-PWS-Proxy');
 
   const hasBody = !['GET', 'HEAD'].includes(request.method);
   const body = hasBody ? await request.text() : undefined;
