@@ -1,68 +1,133 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+import Link from 'next/link';
+import { useState, useSyncExternalStore } from 'react';
+import { AiChatbot } from '@/components/AiChatbot';
+import { AuthPanel } from '@/components/AuthPanel';
+import { DashboardOverview } from '@/components/DashboardOverview';
+import { PosCashier } from '@/components/PosCashier';
+import { ProductCatalog } from '@/components/ProductCatalog';
+import { apiFetch, AuthSession, loadSession, saveSession } from '@/lib/client/api';
+
+type TabKey = 'dashboard' | 'produk' | 'kasir' | 'chatbot';
+
+const TABS: Array<{ key: TabKey; label: string }> = [
+  { key: 'dashboard', label: 'Dashboard & Laporan' },
+  { key: 'produk', label: 'Produk & Stok' },
+  { key: 'kasir', label: 'Kasir / Transaksi' },
+  { key: 'chatbot', label: 'Chatbot AI' },
+];
+
+const emptySubscribe = () => () => {};
+
+export default function HomePage() {
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [session, setSession] = useState<AuthSession | null>(() => loadSession());
+  const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
+
+  async function handleLogout() {
+    if (session?.refresh_token) {
+      await apiFetch('/api/pos/auth/logout', {
+        method: 'POST',
+        body: JSON.stringify({ refresh_token: session.refresh_token }),
+      });
+    }
+    saveSession(null);
+    setSession(null);
+    setActiveTab('dashboard');
+  }
+
+  if (!hydrated) {
+    return (
+      <main className="flex min-h-screen items-center justify-center p-6 text-sm text-slate-500">
+        Memuat aplikasi FanaPOS Web Service...
+      </main>
+    );
+  }
+
+  if (!session) {
+    return (
+      <main className="flex min-h-screen items-center justify-center px-4 py-10">
+        <AuthPanel
+          onSuccess={(next) => {
+            setSession(next);
+            setActiveTab('dashboard');
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+      </main>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-lg font-bold text-slate-900">
+                {session.user.nama_usaha}
+              </h1>
+              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                {session.user.role}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500">
+              {session.user.nama_lengkap} ({session.user.email}) &bull; FanaPOS Gateway UCP 2
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/api-docs"
+              className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Swagger UI (/api-docs)
+            </Link>
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Logout
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <nav className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
+          {TABS.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                activeTab === tab.key
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-6">
+        {activeTab === 'dashboard' && (
+          <DashboardOverview session={session} onSessionUpdate={setSession} />
+        )}
+        {activeTab === 'produk' && (
+          <ProductCatalog session={session} onSessionUpdate={setSession} />
+        )}
+        {activeTab === 'kasir' && (
+          <PosCashier session={session} onSessionUpdate={setSession} />
+        )}
+        {activeTab === 'chatbot' && (
+          <AiChatbot session={session} onSessionUpdate={setSession} />
+        )}
       </main>
     </div>
   );
