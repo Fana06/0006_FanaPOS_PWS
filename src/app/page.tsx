@@ -5,16 +5,20 @@ import { useState, useSyncExternalStore } from 'react';
 import { AiChatbot } from '@/components/AiChatbot';
 import { AuthPanel } from '@/components/AuthPanel';
 import { DashboardOverview } from '@/components/DashboardOverview';
+import { FinanceManager } from '@/components/FinanceManager';
 import { PosCashier } from '@/components/PosCashier';
 import { ProductCatalog } from '@/components/ProductCatalog';
+import { SalesReport } from '@/components/SalesReport';
 import { apiFetch, AuthSession, loadSession, saveSession } from '@/lib/client/api';
 
-type TabKey = 'dashboard' | 'produk' | 'kasir' | 'chatbot';
+type TabKey = 'dashboard' | 'produk' | 'kasir' | 'keuangan' | 'laporan' | 'chatbot';
 
 const TABS: Array<{ key: TabKey; label: string }> = [
-  { key: 'dashboard', label: 'Dashboard & Laporan' },
+  { key: 'dashboard', label: 'Dashboard' },
   { key: 'produk', label: 'Produk & Stok' },
   { key: 'kasir', label: 'Kasir / Transaksi' },
+  { key: 'keuangan', label: 'Keuangan' },
+  { key: 'laporan', label: 'Laporan Penjualan' },
   { key: 'chatbot', label: 'Chatbot AI' },
 ];
 
@@ -124,6 +128,12 @@ export default function HomePage() {
         )}
         {activeTab === 'kasir' && (
           <PosCashier session={session} onSessionUpdate={setSession} />
+        )}
+        {activeTab === 'keuangan' && (
+          <FinanceManager session={session} onSessionUpdate={setSession} />
+        )}
+        {activeTab === 'laporan' && (
+          <SalesReport session={session} onSessionUpdate={setSession} />
         )}
         {activeTab === 'chatbot' && (
           <AiChatbot session={session} onSessionUpdate={setSession} />
