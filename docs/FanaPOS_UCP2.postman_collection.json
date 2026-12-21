@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "FanaPOS UCP 2 PWS (Gateway + REST API + Chatbot AI)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Dokumentasi & Automated Test Collection FanaPOS melalui Next.js Proxy Gateway. Gunakan baseUrl=http://localhost:3000 atau URL Vercel."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "ownerToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "kasirToken", "value": "" },
+    { "key": "kategoriId", "value": "1" },
+    { "key": "produkId", "value": "1" },
+    { "key": "transaksiId", "value": "" },
+    { "key": "catatanId", "value": "" },
+    { "key": "uniqueCode", "value": "PM-001" }
+  ],
+  "item": [
+    {
+      "name": "1. Gateway & Health",
+      "item": [
+        {
+          "name": "Gateway & Upstream Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Gateway & PostgreSQL connected', () => {",
+                  "  pm.expect(json.success).to.eql(true);",
+                  "  pm.expect(json.data.backend.database.connected).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/gateway/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Auth & RBAC (CPMK 4)",
+      "item": [
+        {
+          "name": "Login Pemilik UMKM",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Access & Refresh Token diterima', () => {",
+                  "  pm.expect(json.data.access_token).to.be.a('string');",
+                  "  pm.expect(json.data.refresh_token).to.be.a('string');",
+                  "});",
+                  "pm.collectionVariables.set('ownerToken', json.data.access_token);",
+                  "pm.collectionVariables.set('refreshToken', json.data.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"owner@fanapos.local\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/pos/auth/login"
+          }
+        },
+        {
+          "name": "Login Kasir",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Role adalah Kasir', () => pm.expect(json.data.user.role).to.eql('Kasir'));",
+                  "pm.collectionVariables.set('kasirToken', json.data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"kasir@fanapos.local\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/pos/auth/login"
+          }
+        },
+        {
+          "name": "Get Profile (/auth/me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Profil owner valid', () => pm.expect(pm.response.json().data.email).to.eql('owner@fanapos.local'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/api/pos/auth/me"
+          }
+        },
+        {
+          "name": "Refresh Token Rotation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('ownerToken', json.data.access_token);",
+                  "pm.collectionVariables.set('refreshToken', json.data.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/pos/auth/refresh"
+          }
+        },
+        {
+          "name": "Protected Endpoint Tanpa Token (Expect 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway menolak tanpa token (401)', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pos/produk"
+          }
+        },
+        {
+          "name": "RBAC Kasir Akses Laporan Pemilik (Expect 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RBAC menolak Kasir (403 Forbidden)', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{kasirToken}}" }],
+            "url": "{{baseUrl}}/api/pos/laporan/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Kategori, Produk, Transaksi, Keuangan & Laporan",
+      "item": [
+        {
+          "name": "List Kategori",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const rows = pm.response.json().data;",
+                  "if (rows.length > 0) pm.collectionVariables.set('kategoriId', rows[0].id_kategori);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/api/pos/kategori"
+          }
+        },
+        {
+          "name": "List Produk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const rows = pm.response.json().data;",
+                  "if (rows.length > 0) pm.collectionVariables.set('produkId', rows[0].id_produk);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/api/pos/produk"
+          }
+        },
+        {
+          "name": "Buat Produk Uji (Pemilik UMKM)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('uniqueCode', 'PM-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('produkId', pm.response.json().data.id_produk);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_kategori\": {{kategoriId}},\n  \"kode_produk\": \"{{uniqueCode}}\",\n  \"nama_produk\": \"Matcha Latte Uji\",\n  \"harga\": 18000,\n  \"stok\": 10,\n  \"satuan\": \"cup\"\n}"
+            },
+            "url": "{{baseUrl}}/api/pos/produk"
+          }
+        },
+        {
+          "name": "Buat Transaksi Atomik",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test('Total harga 36000', () => pm.expect(json.data.total_harga).to.eql(36000));",
+                  "pm.collectionVariables.set('transaksiId', json.data.id_transaksi);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metode_bayar\": \"QRIS\",\n  \"jumlah_bayar\": 50000,\n  \"items\": [{ \"id_produk\": {{produkId}}, \"jumlah\": 2 }]\n}"
+            },
+            "url": "{{baseUrl}}/api/pos/transaksi"
+          }
+        },
+        {
+          "name": "Catat Pengeluaran Keuangan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('catatanId', pm.response.json().data.id_catatan);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis\": \"pengeluaran\",\n  \"jumlah\": 5000,\n  \"keterangan\": \"Uji catatan Postman\"\n}"
+            },
+            "url": "{{baseUrl}}/api/pos/keuangan"
+          }
+        },
+        {
+          "name": "Dashboard & Laporan Penjualan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Ringkasan laporan valid', () => pm.expect(pm.response.json().data.ringkasan).to.be.an('object'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/api/pos/laporan/penjualan"
+          }
+        },
+        {
+          "name": "Cleanup: Hapus Transaksi, Catatan & Produk Uji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cleanup transaksi sukses (200)', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/api/pos/transaksi/{{transaksiId}}"
+          }
+        },
+        {
+          "name": "Cleanup: Hapus Catatan Keuangan Uji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cleanup catatan sukses (200)', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/api/pos/keuangan/{{catatanId}}"
+          }
+        },
+        {
+          "name": "Cleanup: Hapus Produk Uji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cleanup produk sukses (200)', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/api/pos/produk/{{produkId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Chatbot AI (OpenRouter.ai)",
+      "item": [
+        {
+          "name": "Chat AI Streaming (SSE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 SSE OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type text/event-stream', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/event-stream'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"Sebutkan produk dengan stok paling sedikit saat ini secara singkat.\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/chat"
+          }
+        }
+      ]
+    }
+  ]
+}
