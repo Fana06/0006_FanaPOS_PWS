@@ -1,28 +1,95 @@
-# FanaPOS Web Service & AI Assistant (`0006_UCP2PWS`)
+# FanaPOS Web Service, Gateway & AI Assistant (`0006_FanaPOS_PWS`)
 
-Proyek UCP 2 mata kuliah **Pengembangan Web Service (PWS)** yang mengintegrasikan aplikasi web **FanaPOS**, **API Gateway / Next.js Proxy** (validasi Authorization, rate limiting, routing proxy), dan **Chatbot AI (OpenRouter.ai)** dengan backend RESTful API **FanaPOS** (`0006_API_FanaPOS`) yang berjalan di atas **PostgreSQL**, **VPS**, dan **Tailscale**.
+Proyek akhir mata kuliah **Pengembangan Web Service (PWS)** yang mengintegrasikan **Web App + Next.js Proxy Gateway + Swagger UI (`/api-docs`) + Chatbot AI (OpenRouter.ai)** dengan backend RESTful API **FanaPOS** (`0006_API_FanaPOS`, Node.js + Express + PostgreSQL) yang siap dideploy ke **Vercel + Supabase PostgreSQL**.
+
+## Tautan Pengumpulan (Slide 17)
+- **GitHub Repository Web/Gateway (PWS)**: `https://github.com/Fana06/0006_FanaPOS_PWS`
+- **GitHub Repository Backend API**: `https://github.com/Fana06/0006_API_FanaPOS`
+- **Vercel Deployment URL**: *(isi setelah proses deploy Vercel + Supabase selesai)*
+- **Swagger UI Documentation**: `/api-docs` (OpenAPI JSON: `/api/openapi.json`)
+- **ERD & Use Case Diagram**: [docs/ERD_dan_UseCase.md](docs/ERD_dan_UseCase.md) *(salin ke Google Docs untuk tautan pengumpulan)*
+- **Postman Collection**: [docs/FanaPOS_UCP2.postman_collection.json](docs/FanaPOS_UCP2.postman_collection.json)
 
 ## Arsitektur Sistem
 
 ```text
-Browser (Web Dashboard + Chatbot AI)
+Browser / Swagger UI / Postman
         │
         ▼
-Next.js App & Proxy Gateway (Vercel)
-  ├── src/proxy.ts       -> Validasi Authorization, Rate Limiting (429), Routing Proxy
-  └── /api/chat          -> Integrasi Chatbot AI (OpenRouter.ai SSE Streaming)
+Next.js App & Proxy Gateway (`0006_FanaPOS_PWS` on Vercel)
+  ├── src/proxy.ts          -> Validasi Authorization JWT, Rate Limiting (429), Routing Headers
+  ├── /api/pos/[...path]    -> Routing Proxy ke FanaPOS REST API
+  ├── /api/chat             -> Chatbot AI Asisten UMKM (OpenRouter.ai SSE Streaming)
+  └── /api-docs             -> Swagger UI + /api/openapi.json
         │
-        ▼  (HTTPS via Tailscale / Reverse Proxy)
-FanaPOS REST API (`0006_API_FanaPOS` on VPS - Docker/PM2)
-  ├── Routes & Middlewares (Zod, JWT, RBAC)
+        ▼  (HTTPS)
+FanaPOS REST API (`0006_API_FanaPOS` - Express.js on Vercel / Local)
+  ├── Routes & Middlewares (Zod, JWT, RBAC Pemilik UMKM vs Kasir)
   ├── Controller -> Service -> Repository
-  └── PostgreSQL Database (7 tabel SRS)
+  ├── /api-docs             -> Swagger UI Express
+  └── PostgreSQL Cloud (Supabase - 7 tabel SRS + Seed)
 ```
 
-## Pemetaan Kebutuhan UCP 2
-- **CPMK 3 (40%)**: RESTful API, integrasi PostgreSQL, pemisahan *layered architecture* (`controller`, `service`, `repository`), validasi, global error handling, dan dokumentasi Postman.
-- **CPMK 4 (30%)**: Hashing `bcryptjs`, JWT Access + Refresh Token rotation & revocation, RBAC, serta Gateway/Proxy dengan validasi `Authorization`, rate limiting, dan routing proxy.
-- **CPMK 5 (30%)**: Unit test & integration test (Jest & Supertest), jaringan privat Tailscale, deployment VPS (process manager + reverse proxy) & Vercel end-to-end.
+## Progres Pengerjaan Bertahap
+| Tahap | Cakupan Pekerjaan | Status |
+|---|---|---|
+| Hari 1 (25 Des) | Inisialisasi Next.js 16, Proxy Gateway (`src/proxy.ts`), JWT, Rate Limiter, Jest Test, ERD & Use Case | Selesai |
+| Hari 2 (26 Des) | Repository layer lengkap, RBAC (`Pemilik UMKM` vs `Kasir` + `owner_id`), UI Katalog, Kasir Multi-Item, Chatbot AI, Swagger UI | Selesai |
+| Hari 3 (27 Des) | Tab Keuangan & Laporan Penjualan, konfigurasi Vercel + Supabase (`POSTGRES_URL`), pengujian Postman/Newman, & dokumentasi screenshot | Selesai |
+| Hari 4 (28 Des) | Deploy production ke Vercel + Supabase, uji end-to-end URL publik, dan finalisasi link submission | Siap Presentasi |
+
+## Hasil Pengujian API dengan Postman Collection
+
+Seluruh 17 skenario request dan 24 assertion pada [FanaPOS_UCP2.postman_collection.json](docs/FanaPOS_UCP2.postman_collection.json) (Health, Auth Login/Refresh, RBAC `401` & `403`, CRUDS Kategori/Produk/Transaksi/Keuangan, Laporan Penjualan, hingga SSE Streaming Chatbot AI) lulus **100% (0 failed, 0 skipped)**:
+
+![Hasil Pengujian Postman Collection](screenshots/postman-test-report.png)
+
+## Fitur Aplikasi Web & Screenshot
+
+### 1. Autentikasi & Demo RBAC (`Login / Register`)
+Mendukung registrasi `Pemilik UMKM` dan `Kasir` (dengan linking `owner_email`), login JWT Access + Refresh Token, serta tombol demo cepat.
+
+![Halaman Login FanaPOS](screenshots/web-login.png)
+
+### 2. Dashboard Pemilik UMKM & Gateway Health
+Menampilkan status koneksi PostgreSQL, URL upstream, sisa kuota *Rate Limiting* dari Next.js Proxy Gateway, KPI harian/bulanan, dan peringatan stok menipis.
+
+![Dashboard Pemilik UMKM](screenshots/web-dashboard.png)
+
+### 3. Kontrol Akses Berbasis Peran (`RBAC 403 Forbidden`)
+Pengguna dengan peran `Kasir` tetap dapat melihat katalog produk dan memproses transaksi kasir, namun otomatis ditolak (`403 Forbidden`) saat mengakses endpoint keuangan/laporan pemilik UMKM.
+
+![RBAC Kasir 403 Forbidden](screenshots/web-rbac-403.png)
+
+### 4. Manajemen Kategori, Produk, & Penyesuaian Stok
+CRUD kategori dan produk, edit produk inline, penyesuaian stok `+1`/`-1`, pencarian kode/nama, filter kategori, serta filter khusus **Stok Menipis**.
+
+![Manajemen Produk dan Stok](screenshots/web-produk.png)
+
+### 5. Kasir Multi-Item (Transaksi Atomik) & Riwayat
+Mendukung keranjang belanja multi-item, perhitungan kembalian otomatis, pemotongan stok & pencatatan pemasukan atomik, filter riwayat, serta pembatalan transaksi (memulihkan stok).
+
+![Kasir Multi-Item FanaPOS](screenshots/web-kasir.png)
+
+### 6. Catatan Keuangan (Arus Kas)
+Ringkasan Total Pemasukan, Total Pengeluaran, dan Saldo Bersih beserta form pencatatan pemasukan/pengeluaran, filter jenis, dan pencarian keterangan.
+
+![Catatan Keuangan FanaPOS](screenshots/web-keuangan.png)
+
+### 7. Laporan Penjualan & Produk Terlaris
+Rekap total penjualan, rata-rata nilai transaksi, laba bersih, filter rentang tanggal, produk terlaris, dan breakdown metode pembayaran.
+
+![Laporan Penjualan FanaPOS](screenshots/web-laporan.png)
+
+### 8. Chatbot AI Asisten UMKM (`OpenRouter.ai` SSE Streaming)
+Terproteksi JWT & Rate Limiting di Gateway, menyuntikkan konteks data stok dan ringkasan toko langsung dari PostgreSQL agar AI memberikan analisis stok dan rekomendasi bisnis yang akurat secara real-time.
+
+![Chatbot AI OpenRouter Streaming](screenshots/web-chatbot.png)
+
+### 9. Dokumentasi API Interaktif (`Swagger UI /api-docs`)
+Dokumentasi OpenAPI 3.0.3 interaktif dengan dukungan `BearerAuth` dan pengujian endpoint langsung dari browser.
+
+![Swagger UI FanaPOS](screenshots/swagger-ui.png)
 
 ## Menjalankan Secara Lokal
 
@@ -30,12 +97,21 @@ FanaPOS REST API (`0006_API_FanaPOS` on VPS - Docker/PM2)
    ```bash
    cp .env.example .env.local
    ```
-2. Pasang dependensi:
+2. Jalankan backend `0006_API_FanaPOS` di port `3001`:
    ```bash
-   npm install
-   ```
-3. Jalankan mode pengembangan:
-   ```bash
+   npm run db:migrate
+   npm run db:seed
    npm run dev
    ```
-4. Buka [http://localhost:3000](http://localhost:3000).
+3. Jalankan web & gateway `0006_FanaPOS_PWS` di port `3000`:
+   ```bash
+   npm install
+   npm run dev
+   ```
+4. Akses aplikasi di [http://localhost:3000](http://localhost:3000) dan Swagger UI di [http://localhost:3000/api-docs](http://localhost:3000/api-docs).
+5. Jalankan unit & gateway tests:
+   ```bash
+   npm run test:coverage
+   ```
+
+Panduan deployment lengkap ke **Vercel + Supabase** tersedia di [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
