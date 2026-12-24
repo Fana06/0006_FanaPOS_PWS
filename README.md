@@ -38,11 +38,13 @@ FanaPOS REST API (`0006_API_FanaPOS` - Express.js on Vercel / Local)
 | Hari 3 (27 Des) | Tab Keuangan & Laporan Penjualan, konfigurasi Vercel + Supabase (`POSTGRES_URL`), pengujian Postman/Newman, & dokumentasi screenshot | Selesai |
 | Hari 4 (28 Des) | Deploy production ke Vercel + Supabase, uji end-to-end URL publik, dan finalisasi link submission | Siap Presentasi |
 
-## Hasil Pengujian API dengan Postman Collection
+## Hasil Pengujian API dengan Aplikasi Postman Desktop
 
-Seluruh 17 skenario request dan 24 assertion pada [FanaPOS_UCP2.postman_collection.json](docs/FanaPOS_UCP2.postman_collection.json) (Health, Auth Login/Refresh, RBAC `401` & `403`, CRUDS Kategori/Produk/Transaksi/Keuangan, Laporan Penjualan, hingga SSE Streaming Chatbot AI) lulus **100% (0 failed, 0 skipped)**:
+Seluruh **17 request** dan **24 assertion** pada [FanaPOS_UCP2.postman_collection.json](docs/FanaPOS_UCP2.postman_collection.json) telah dijalankan langsung melalui **Postman Desktop Collection Runner** (`Passed 24`, `Failed 0`, `Errors 0`):
 
-![Hasil Pengujian Postman Collection](screenshots/postman-test-report.png)
+![Hasil Collection Runner Postman Desktop (Bagian 1 - Health, Auth, & RBAC)](screenshots/postman-desktop-runner.png)
+
+![Hasil Collection Runner Postman Desktop (Bagian 2 - Transaksi, Keuangan, Laporan, & Chatbot AI)](screenshots/postman-desktop-runner-2.png)
 
 ## Fitur Aplikasi Web & Screenshot
 
