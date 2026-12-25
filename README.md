@@ -5,8 +5,10 @@ Proyek akhir mata kuliah **Pengembangan Web Service (PWS)** yang mengintegrasika
 ## Tautan Pengumpulan (Slide 17)
 - **GitHub Repository Web/Gateway (PWS)**: `https://github.com/Fana06/0006_FanaPOS_PWS`
 - **GitHub Repository Backend API**: `https://github.com/Fana06/0006_API_FanaPOS`
-- **Vercel Deployment URL**: *(isi setelah proses deploy Vercel + Supabase selesai)*
-- **Swagger UI Documentation**: `/api-docs` (OpenAPI JSON: `/api/openapi.json`)
+- **Vercel Deployment URL (Web + Gateway + Chatbot AI)**: `https://0006-fana-pos-pws.vercel.app`
+- **Vercel Deployment URL (Backend REST API)**: `https://0006-api-fana-pos.vercel.app`
+- **Gateway Health Endpoint**: `https://0006-fana-pos-pws.vercel.app/api/gateway/health`
+- **Swagger UI Documentation**: `https://0006-fana-pos-pws.vercel.app/api-docs` (OpenAPI JSON: `/api/openapi.json`) & `https://0006-api-fana-pos.vercel.app/api-docs`
 - **ERD & Use Case Diagram**: [docs/ERD_dan_UseCase.md](docs/ERD_dan_UseCase.md) *(salin ke Google Docs untuk tautan pengumpulan)*
 - **Postman Collection**: [docs/FanaPOS_UCP2.postman_collection.json](docs/FanaPOS_UCP2.postman_collection.json)
 
@@ -36,7 +38,7 @@ FanaPOS REST API (`0006_API_FanaPOS` - Express.js on Vercel / Local)
 | Hari 1 (25 Des) | Inisialisasi Next.js 16, Proxy Gateway (`src/proxy.ts`), JWT, Rate Limiter, Jest Test, ERD & Use Case | Selesai |
 | Hari 2 (26 Des) | Repository layer lengkap, RBAC (`Pemilik UMKM` vs `Kasir` + `owner_id`), UI Katalog, Kasir Multi-Item, Chatbot AI, Swagger UI | Selesai |
 | Hari 3 (27 Des) | Tab Keuangan & Laporan Penjualan, konfigurasi Vercel + Supabase (`POSTGRES_URL`), pengujian Postman/Newman, & dokumentasi screenshot | Selesai |
-| Hari 4 (28 Des) | Deploy production ke Vercel + Supabase, uji end-to-end URL publik, dan finalisasi link submission | Siap Presentasi |
+| Hari 4 (28 Des) | Deploy production ke Vercel + Supabase, uji end-to-end URL publik, dan finalisasi link submission | Selesai (Live di Vercel + Supabase) |
 
 ## Hasil Pengujian API dengan Aplikasi Postman Desktop
 
