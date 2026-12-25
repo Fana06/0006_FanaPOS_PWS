@@ -54,3 +54,13 @@ Proyek PWS ini sepenuhnya berjalan di atas **Vercel + Supabase PostgreSQL** (tan
    - `OPENROUTER_API_KEY` = *(API key OpenRouter.ai)*
    - `OPENROUTER_MODEL` = `nvidia/nemotron-3.5-super-vl:free`
 3. Deploy dan uji end-to-end di `https://<domain-web>.vercel.app` serta `/api-docs`.
+
+## 3. Endpoint Production Aktif (Vercel + Supabase)
+
+- **Web App + Gateway + AI Chatbot**: `https://0006-fana-pos-pws.vercel.app`
+- **Gateway Health Check**: `https://0006-fana-pos-pws.vercel.app/api/gateway/health`
+- **Swagger UI Gateway**: `https://0006-fana-pos-pws.vercel.app/api-docs`
+- **Backend REST API**: `https://0006-api-fana-pos.vercel.app`
+- **Backend Health Check**: `https://0006-api-fana-pos.vercel.app/api/health`
+- **Swagger UI Backend**: `https://0006-api-fana-pos.vercel.app/api-docs`
+- **Cloud Database**: Supabase PostgreSQL (`ap-southeast-1` Transaction Pooler, terhubung terverifikasi)
