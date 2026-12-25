@@ -6,7 +6,7 @@ Proyek PWS ini sepenuhnya berjalan di atas **Vercel + Supabase PostgreSQL** (tan
 
 1. **Jalankan Backend (`0006_API_FanaPOS`)** di port `3001`:
    ```bash
-   cd "C:\Users\HP VICTUS\Documents\KULI AH\Semester5\E1_JUMAT_Pengembangan Aplikasi Mobile\ProjectAkhir\FanaPOS\0006_API_FanaPOS"
+   cd "<direktori-repo-0006_API_FanaPOS>"
    npm run db:migrate
    npm run db:seed
    npm run dev
