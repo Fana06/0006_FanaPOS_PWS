@@ -151,7 +151,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
 
   if (rbacError) {
     return (
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+      <div className="rounded-2xl border border-amber-200 bg-amber-50/90 p-5 text-sm text-amber-900 shadow-xs">
         <p className="font-semibold">Demonstrasi Kontrol RBAC Aktif</p>
         <p className="mt-1">{rbacError}</p>
       </div>
@@ -161,21 +161,30 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-medium text-slate-500">Total Pemasukan</p>
-          <p className="mt-2 text-2xl font-bold text-emerald-700">
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/40 p-5 shadow-xs">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
+          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700/80">
+            Total Pemasukan
+          </p>
+          <p className="mt-2.5 text-2xl font-bold text-emerald-700">
             {formatRupiah(meta.total_pemasukan)}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-medium text-slate-500">Total Pengeluaran</p>
-          <p className="mt-2 text-2xl font-bold text-rose-600">
+        <div className="relative overflow-hidden rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white to-rose-50/40 p-5 shadow-xs">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rose-500 to-orange-500" />
+          <p className="text-xs font-semibold uppercase tracking-wide text-rose-700/80">
+            Total Pengeluaran
+          </p>
+          <p className="mt-2.5 text-2xl font-bold text-rose-600">
             {formatRupiah(meta.total_pengeluaran)}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-medium text-slate-500">Saldo Bersih</p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-slate-800 to-slate-600" />
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            Saldo Bersih
+          </p>
+          <p className="mt-2.5 text-2xl font-bold text-slate-900">
             {formatRupiah(meta.saldo_bersih)}
           </p>
         </div>
@@ -183,7 +192,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
 
       {feedback && (
         <div
-          className={`rounded-xl border px-4 py-3 text-sm ${
+          className={`rounded-2xl border px-4 py-3 text-sm font-medium shadow-xs ${
             feedback.type === 'ok'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
               : 'border-rose-200 bg-rose-50 text-rose-800'
@@ -193,15 +202,16 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h3 className="text-sm font-semibold text-slate-900">
-          Catat Pemasukan / Pengeluaran (RBAC: Pemilik UMKM)
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <h3 className="text-sm font-bold text-slate-900">
+          Catat Pemasukan / Pengeluaran
         </h3>
+        <p className="mt-0.5 text-xs text-slate-500">RBAC: Pemilik UMKM</p>
         <form onSubmit={handleAddRecord} className="mt-4 grid gap-3 sm:grid-cols-4">
           <select
             value={jenis}
             onChange={(e) => setJenis(e.target.value as 'pemasukan' | 'pengeluaran')}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900"
           >
             <option value="pengeluaran">Pengeluaran</option>
             <option value="pemasukan">Pemasukan</option>
@@ -213,7 +223,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
             placeholder="Nominal (Rp)"
             value={jumlah}
             onChange={(e) => setJumlah(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900"
           />
           <input
             type="text"
@@ -221,20 +231,20 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
             placeholder="Keterangan (mis. Beli bahan baku)"
             value={keterangan}
             onChange={(e) => setKeterangan(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 sm:col-span-2"
+            className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 sm:col-span-2"
           />
           <button
             type="submit"
-            className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 sm:w-fit"
+            className="rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-emerald-700 hover:to-teal-700 sm:w-fit"
           >
             Simpan Catatan
           </button>
         </form>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-sm font-bold text-slate-900">
             Riwayat Arus Kas ({records.length})
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -245,7 +255,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                 setFilterJenis(next);
                 void loadFinance(next, search);
               }}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
             >
               <option value="">Semua Jenis</option>
               <option value="pemasukan">Pemasukan</option>
@@ -261,7 +271,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
             <button
               type="button"
               onClick={() => void loadFinance(filterJenis, search)}
-              className="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-medium text-white"
+              className="rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white"
             >
               Cari
             </button>
@@ -269,7 +279,9 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
         </div>
 
         {records.length === 0 ? (
-          <p className="text-sm text-slate-500">Belum ada catatan keuangan.</p>
+          <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
+            Belum ada catatan keuangan.
+          </p>
         ) : (
           <ul className="divide-y divide-slate-100">
             {records.map((rec) => (
@@ -278,15 +290,24 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                 className="flex items-center justify-between gap-3 py-3 text-sm"
               >
                 <div>
-                  <p className="font-medium text-slate-900">{rec.keterangan}</p>
-                  <p className="text-xs text-slate-500">
-                    {rec.tanggal} &bull; {rec.jenis}
+                  <p className="font-semibold text-slate-900">{rec.keterangan}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {rec.tanggal} &bull;{' '}
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-semibold ${
+                        rec.jenis === 'pemasukan'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-rose-50 text-rose-600'
+                      }`}
+                    >
+                      {rec.jenis}
+                    </span>
                     {rec.kode_transaksi ? ` (${rec.kode_transaksi})` : ''}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
-                    className={`font-semibold ${
+                    className={`font-bold ${
                       rec.jenis === 'pemasukan' ? 'text-emerald-700' : 'text-rose-600'
                     }`}
                   >
@@ -296,7 +317,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                   <button
                     type="button"
                     onClick={() => void handleDeleteRecord(rec.id_catatan)}
-                    className="rounded-lg border border-rose-200 px-2 py-1 text-xs text-rose-600 hover:bg-rose-50"
+                    className="rounded-lg border border-rose-200 bg-rose-50/70 px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-100"
                   >
                     Hapus
                   </button>

@@ -105,21 +105,27 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
 
   if (rbacError) {
     return (
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+      <div className="rounded-2xl border border-amber-200 bg-amber-50/90 p-5 text-sm text-amber-900 shadow-xs">
         <p className="font-semibold">Demonstrasi Kontrol RBAC Aktif</p>
         <p className="mt-1">{rbacError}</p>
       </div>
     );
   }
 
+  const maxRevenue =
+    report?.produk_terlaris.reduce(
+      (max, item) => Math.max(max, Number(item.total_pendapatan || 0)),
+      1
+    ) ?? 1;
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5">
+      <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-sm font-bold text-slate-900">
             Laporan Penjualan &amp; Produk Terlaris
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-slate-500">
             Agregasi langsung dari tabel transaksi, detail_transaksi, dan catatan_keuangan PostgreSQL.
           </p>
         </div>
@@ -141,7 +147,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
           <button
             type="button"
             onClick={() => void loadReport(startDate, endDate)}
-            className="rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white"
+            className="rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
           >
             Terapkan Filter
           </button>
@@ -149,80 +155,104 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-10 text-center text-sm text-slate-500 shadow-xs">
           Memuat laporan penjualan...
         </div>
       ) : report ? (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-medium text-slate-500">Total Penjualan</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-slate-800 to-slate-600" />
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                Total Penjualan
+              </p>
+              <p className="mt-2.5 text-2xl font-bold text-slate-900">
                 {formatRupiah(report.ringkasan.total_penjualan)}
               </p>
               <p className="mt-1 text-xs text-slate-500">
                 {report.ringkasan.jumlah_transaksi} transaksi selesai
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-medium text-slate-500">Rata-rata Transaksi</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-500 to-indigo-500" />
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                Rata-rata Transaksi
+              </p>
+              <p className="mt-2.5 text-2xl font-bold text-slate-900">
                 {formatRupiah(report.ringkasan.rata_rata_transaksi)}
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-medium text-slate-500">Laba Bersih</p>
-              <p className="mt-2 text-2xl font-bold text-emerald-700">
+            <div className="relative overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/40 p-5 shadow-xs">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700/80">
+                Laba Bersih
+              </p>
+              <p className="mt-2.5 text-2xl font-bold text-emerald-700">
                 {formatRupiah(report.ringkasan.laba_bersih)}
               </p>
             </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h4 className="text-sm font-semibold text-slate-900">Produk Terlaris</h4>
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+              <h4 className="text-sm font-bold text-slate-900">Produk Terlaris</h4>
               {report.produk_terlaris.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-500">Belum ada data penjualan produk.</p>
+                <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
+                  Belum ada data penjualan produk.
+                </p>
               ) : (
-                <ul className="mt-3 divide-y divide-slate-100">
-                  {report.produk_terlaris.map((item) => (
-                    <li
-                      key={item.id_produk}
-                      className="flex items-center justify-between py-2.5 text-sm"
-                    >
-                      <div>
-                        <p className="font-medium text-slate-900">{item.nama_produk}</p>
-                        <p className="text-xs text-slate-500">
-                          {item.kode_produk} &bull; {item.total_terjual} {item.satuan} terjual
-                        </p>
-                      </div>
-                      <span className="font-semibold text-slate-900">
-                        {formatRupiah(item.total_pendapatan)}
-                      </span>
-                    </li>
-                  ))}
+                <ul className="mt-4 space-y-3">
+                  {report.produk_terlaris.map((item) => {
+                    const pct = Math.min(
+                      100,
+                      Math.round((Number(item.total_pendapatan) / maxRevenue) * 100)
+                    );
+                    return (
+                      <li key={item.id_produk} className="space-y-1.5 text-sm">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-semibold text-slate-900">{item.nama_produk}</p>
+                            <p className="text-xs text-slate-500">
+                              {item.kode_produk} &bull; {item.total_terjual} {item.satuan} terjual
+                            </p>
+                          </div>
+                          <span className="font-bold text-slate-900">
+                            {formatRupiah(item.total_pendapatan)}
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h4 className="text-sm font-semibold text-slate-900">Metode Pembayaran</h4>
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+              <h4 className="text-sm font-bold text-slate-900">Metode Pembayaran</h4>
               {report.metode_bayar.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-500">Belum ada data metode bayar.</p>
+                <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
+                  Belum ada data metode bayar.
+                </p>
               ) : (
                 <ul className="mt-3 divide-y divide-slate-100">
                   {report.metode_bayar.map((m) => (
                     <li
                       key={m.metode_bayar}
-                      className="flex items-center justify-between py-2.5 text-sm"
+                      className="flex items-center justify-between py-3 text-sm"
                     >
                       <div>
-                        <p className="font-medium text-slate-900">{m.metode_bayar}</p>
+                        <p className="font-semibold text-slate-900">{m.metode_bayar}</p>
                         <p className="text-xs text-slate-500">
                           {m.jumlah_transaksi} transaksi
                         </p>
                       </div>
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-bold text-slate-900">
                         {formatRupiah(m.total_penjualan)}
                       </span>
                     </li>

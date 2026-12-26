@@ -241,17 +241,24 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h3 className="text-sm font-semibold text-slate-900">
-          Kasir Multi-Item (Transaksi Atomik)
-        </h3>
-        <p className="mt-1 text-xs text-slate-500">
-          Dapat diakses oleh Pemilik UMKM maupun Kasir. Stok produk dan catatan pemasukan diperbarui dalam satu transaksi database.
-        </p>
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-sm font-bold text-slate-900">
+              Kasir Multi-Item (Transaksi Atomik)
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Akses Pemilik UMKM &amp; Kasir. Stok &amp; pemasukan diperbarui otomatis.
+            </p>
+          </div>
+          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+            POS Aktif
+          </span>
+        </div>
 
         {feedback && (
           <div
-            className={`mt-4 rounded-xl border px-3.5 py-2.5 text-sm ${
+            className={`mt-4 rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
               feedback.type === 'ok'
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                 : 'border-rose-200 bg-rose-50 text-rose-800'
@@ -266,7 +273,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
             <select
               value={selectedProductId}
               onChange={(e) => setSelectedProductId(e.target.value)}
-              className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900"
+              className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-600"
             >
               {products.map((p) => (
                 <option key={p.id_produk} value={p.id_produk}>
@@ -279,45 +286,46 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
               min={1}
               value={qty}
               onChange={(e) => setQty(e.target.value)}
-              className="w-20 rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900"
+              className="w-20 rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-600"
             />
             <button
               type="button"
               onClick={addToCart}
               disabled={!selectedProductId}
-              className="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+              className="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 disabled:opacity-50"
             >
               + Keranjang
             </button>
           </div>
 
           {cart.length > 0 && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <p className="mb-2 text-xs font-semibold text-slate-700">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+              <p className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">
                 Keranjang Belanja ({cart.length} item)
               </p>
               <ul className="space-y-2">
                 {cart.map((item) => (
                   <li
                     key={item.id_produk}
-                    className="flex items-center justify-between text-xs"
+                    className="flex items-center justify-between rounded-xl bg-white px-3 py-2 text-xs shadow-2xs"
                   >
-                    <span className="font-medium text-slate-800">
-                      {item.nama_produk} ({formatRupiah(item.harga)})
-                    </span>
-                    <div className="flex items-center gap-1.5">
+                    <div>
+                      <p className="font-semibold text-slate-800">{item.nama_produk}</p>
+                      <p className="text-slate-500">{formatRupiah(item.harga)} / item</p>
+                    </div>
+                    <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => updateCartQty(item.id_produk, -1)}
-                        className="rounded border border-slate-300 bg-white px-2 py-0.5"
+                        className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 font-semibold hover:bg-slate-100"
                       >
                         -
                       </button>
-                      <span className="w-5 text-center font-semibold">{item.jumlah}</span>
+                      <span className="w-5 text-center font-bold">{item.jumlah}</span>
                       <button
                         type="button"
                         onClick={() => updateCartQty(item.id_produk, 1)}
-                        className="rounded border border-slate-300 bg-white px-2 py-0.5"
+                        className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 font-semibold hover:bg-slate-100"
                       >
                         +
                       </button>
@@ -328,9 +336,16 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
             </div>
           )}
 
+          <div className="rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-950 p-4 text-white">
+            <p className="text-xs font-medium text-slate-300">Total Tagihan</p>
+            <p className="mt-1 text-2xl font-bold tracking-tight">
+              {formatRupiah(totalBelanja)}
+            </p>
+          </div>
+
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
                 Metode Bayar
               </label>
               <select
@@ -345,8 +360,8 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">
-                Nominal Bayar (Total: {formatRupiah(totalBelanja)})
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Nominal Bayar
               </label>
               <input
                 type="number"
@@ -362,16 +377,16 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
           <button
             type="submit"
             disabled={effectiveItems.length === 0}
-            className="w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50"
           >
             Proses Pembayaran ({formatRupiah(totalBelanja)})
           </button>
         </form>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-sm font-bold text-slate-900">
             Riwayat Transaksi ({history.length})
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -382,7 +397,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                 setStatusFilter(next);
                 void loadData(searchHistory, next);
               }}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-800"
+              className="rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800"
             >
               <option value="">Semua Status</option>
               <option value="selesai">Selesai</option>
@@ -393,12 +408,12 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
               value={searchHistory}
               onChange={(e) => setSearchHistory(e.target.value)}
               placeholder="Cari kode/metode..."
-              className="w-36 rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-800"
+              className="w-36 rounded-xl border border-slate-300 px-2.5 py-1 text-xs text-slate-800"
             />
             <button
               type="button"
               onClick={() => void loadData(searchHistory, statusFilter)}
-              className="rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-medium text-white"
+              className="rounded-xl bg-slate-900 px-3 py-1 text-xs font-semibold text-white"
             >
               Cari
             </button>
@@ -406,7 +421,9 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
         </div>
 
         {history.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">Belum ada transaksi.</p>
+          <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
+            Belum ada transaksi.
+          </p>
         ) : (
           <ul className="divide-y divide-slate-100">
             {history.slice(0, 10).map((trx) => (
@@ -415,27 +432,29 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                 className="flex items-center justify-between gap-3 py-3 text-sm"
               >
                 <div>
-                  <p className="font-medium text-slate-900">{trx.kode_transaksi}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="font-semibold text-slate-900">{trx.kode_transaksi}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">
                     {trx.metode_bayar} &bull;{' '}
                     <span
-                      className={
-                        trx.status === 'dibatalkan' ? 'text-rose-600' : 'text-emerald-700'
-                      }
+                      className={`rounded-full px-2 py-0.5 font-semibold ${
+                        trx.status === 'dibatalkan'
+                          ? 'bg-rose-50 text-rose-600'
+                          : 'bg-emerald-50 text-emerald-700'
+                      }`}
                     >
                       {trx.status}
                     </span>
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-bold text-slate-900">
                     {formatRupiah(trx.total_harga)}
                   </span>
                   {trx.status === 'selesai' && (
                     <button
                       type="button"
                       onClick={() => void handleCancelTransaction(trx.id_transaksi)}
-                      className="rounded-lg border border-rose-200 px-2 py-1 text-xs text-rose-600 hover:bg-rose-50"
+                      className="rounded-lg border border-rose-200 bg-rose-50/70 px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-100"
                     >
                       Batalkan
                     </button>
