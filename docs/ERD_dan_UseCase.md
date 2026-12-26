@@ -2,7 +2,7 @@
 
 Dokumen ini disusun sesuai dokumen **SRS_20240140006** (*Aplikasi Kasir Digital UMKM*) yang menjadi acuan backend REST API dan dilengkapi integrasi Web Service (`0006_FanaPOS_PWS`) untuk pengumpulan tugas akhir (Slide 17).
 
-File siap-unggah untuk Google Docs juga tersedia di [FanaPOS_ERD_dan_UseCase_GDocs.docx](FanaPOS_ERD_dan_UseCase_GDocs.docx).
+File dokumen siap unggah untuk Google Docs tersedia di [FanaPOS_ERD_dan_UseCase.docx](FanaPOS_ERD_dan_UseCase.docx).
 
 ## 1. Entity Relationship Diagram (ERD — 7 Entitas PostgreSQL Cloud)
 
