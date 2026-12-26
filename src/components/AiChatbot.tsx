@@ -90,6 +90,9 @@ export function AiChatbot({
     setInput('');
     setStreaming(true);
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 35000);
+
     try {
       const payload = JSON.stringify({
         messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),
@@ -103,6 +106,7 @@ export function AiChatbot({
           Authorization: `Bearer ${activeSession.access_token}`,
         },
         body: payload,
+        signal: controller.signal,
       });
 
       if (response.status === 401 && activeSession.refresh_token) {
@@ -117,6 +121,7 @@ export function AiChatbot({
               Authorization: `Bearer ${refreshed.access_token}`,
             },
             body: payload,
+            signal: controller.signal,
           });
         } else {
           saveSession(null);
@@ -166,10 +171,16 @@ export function AiChatbot({
         }
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Terjadi kesalahan pada chatbot';
+      const message =
+        err instanceof Error && err.name === 'AbortError'
+          ? 'Permintaan ke Chatbot AI melebihi batas waktu (35 detik). Silakan coba kirim ulang.'
+          : err instanceof Error
+          ? err.message
+          : 'Terjadi kesalahan pada chatbot';
       setError(message);
       setMessages((prev) => prev.slice(0, -1));
     } finally {
+      window.clearTimeout(timeoutId);
       setStreaming(false);
     }
   }

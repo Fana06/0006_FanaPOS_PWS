@@ -17,23 +17,28 @@ async function fetchUmkmLiveContext(
   const sections: string[] = [];
 
   try {
-    if (role === 'Pemilik UMKM') {
-      const dashRes = await fetch(`${apiBaseUrl}/laporan/dashboard`, {
+    const [dashRes, prodRes] = await Promise.all([
+      role === 'Pemilik UMKM'
+        ? fetch(`${apiBaseUrl}/laporan/dashboard`, {
+            headers,
+            cache: 'no-store',
+            signal: AbortSignal.timeout(4000),
+          })
+        : Promise.resolve(null),
+      fetch(`${apiBaseUrl}/produk`, {
         headers,
         cache: 'no-store',
-      });
-      if (dashRes.ok) {
-        const dashJson = await dashRes.json();
-        if (dashJson?.data) {
-          sections.push(`Ringkasan Dashboard UMKM: ${JSON.stringify(dashJson.data)}`);
-        }
+        signal: AbortSignal.timeout(4000),
+      }),
+    ]);
+
+    if (dashRes?.ok) {
+      const dashJson = await dashRes.json();
+      if (dashJson?.data) {
+        sections.push(`Ringkasan Dashboard UMKM: ${JSON.stringify(dashJson.data)}`);
       }
     }
 
-    const prodRes = await fetch(`${apiBaseUrl}/produk`, {
-      headers,
-      cache: 'no-store',
-    });
     if (prodRes.ok) {
       const prodJson = await prodRes.json();
       if (Array.isArray(prodJson?.data)) {
@@ -102,11 +107,13 @@ export async function POST(request: NextRequest) {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${config.openRouterApiKey}`,
       },
+      signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         model: config.openRouterModel,
         messages: [systemPrompt, ...messages.filter((m) => m.role !== 'system')],
+        reasoning: { enabled: false },
         temperature: 0.6,
-        max_tokens: 1000,
+        max_tokens: 900,
         stream: true,
       }),
     });
@@ -126,6 +133,7 @@ export async function POST(request: NextRequest) {
     const stream = new ReadableStream({
       async start(controller) {
         let buffer = '';
+        let emittedContent = false;
         try {
           while (true) {
             const { done, value } = await reader.read();
@@ -146,12 +154,21 @@ export async function POST(request: NextRequest) {
                 const parsed = JSON.parse(payload);
                 const content = parsed.choices?.[0]?.delta?.content;
                 if (content) {
+                  emittedContent = true;
                   controller.enqueue(encoder.encode(`data: ${JSON.stringify(content)}\n\n`));
                 }
               } catch {
                 // Abaikan potongan JSON SSE yang belum lengkap
               }
             }
+          }
+
+          if (!emittedContent) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify('Maaf, layanan AI belum mengembalikan teks. Silakan coba kirim ulang pertanyaan Anda.')}\n\n`
+              )
+            );
           }
 
           controller.enqueue(encoder.encode('data: [DONE]\n\n'));
@@ -172,6 +189,7 @@ export async function POST(request: NextRequest) {
       headers: {
         'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache, no-transform',
+        'X-Accel-Buffering': 'no',
         Connection: 'keep-alive',
       },
     });
