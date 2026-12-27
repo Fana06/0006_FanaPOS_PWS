@@ -1,6 +1,6 @@
 # Entity Relationship Diagram (ERD) & Use Case Diagram — FanaPOS PWS
 
-Dokumen ini disusun sesuai dokumen **SRS_20240140006** (*Aplikasi Kasir Digital UMKM*) yang menjadi acuan backend REST API dan dilengkapi integrasi Web Service (`0006_FanaPOS_PWS`) untuk pengumpulan tugas akhir (Slide 17).
+Dokumen ini disusun sesuai dokumen **SRS_20240140006** (*Aplikasi Kasir Digital UMKM*) yang menjadi acuan backend REST API dan integrasi Web Service (`0006_FanaPOS_PWS`).
 
 File dokumen siap unggah untuk Google Docs tersedia di [FanaPOS_ERD_dan_UseCase.docx](FanaPOS_ERD_dan_UseCase.docx).
 
