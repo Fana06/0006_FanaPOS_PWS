@@ -39,7 +39,22 @@ FanaPOS REST API (`0006_API_FanaPOS` - Express.js on Vercel / Local)
 | **25 Des 2026** (`21:21 – 21:57 WIB`) | Hari 1 — Pondasi & Gateway | Inisialisasi Next.js 16, Proxy Gateway (`src/proxy.ts`), verifikasi JWT, Rate Limiter, unit test Jest, & draf ERD/Use Case | 12 commit (`7cbac5a` – `cf5f5cb`) | Selesai |
 | **26 Des 2026** (`23:11 WIB`) | Hari 2 — Modul POS, RBAC & Chatbot | Repository layer backend, RBAC (`Pemilik UMKM` vs `Kasir` + `owner_id`), UI Auth/Dashboard/Katalog/Kasir, Chatbot AI OpenRouter, Swagger UI `/api-docs`, & test route | 13 commit (`ef78ca7` – `8122c35`) | Selesai |
 | **27 Des 2026** (`15:26 – 15:59 WIB`) | Hari 3 — Keuangan, Laporan & Postman | Tab Keuangan & Laporan Penjualan, konfigurasi cloud Supabase (`POSTGRES_URL`), pengujian **Postman Desktop Runner** (24/24 passed), & screenshot awal | 12 commit (`b8f9493` – `e0cb4f6`) | Selesai |
-| **27–28 Des 2026** (`22:18 – 00:42 WIB`) | Hari 4 — Deploy Cloud, Redesign UI & Finalisasi | Deploy live ke Vercel + Supabase, desain workspace sidebar, logo SVG FanaPOS & tema cerah Ocean Sky Blue–Coral (tanpa blok gelap), terminal Kasir visual + Struk Digital, grafik laporan, Export CSV, Chatbot AI pojok kanan bawah (`reasoning: off`), serta ERD & Use Case sesuai SRS | 22 commit (`e5088eb` – terbaru) | Selesai & Live |
+| **27–28 Des 2026** (`22:18 – 00:55 WIB`) | Hari 4 — Deploy Cloud, Redesign UI & Audit Final | Deploy live ke Vercel + Supabase, desain workspace sidebar, logo SVG FanaPOS & tema cerah Ocean Sky Blue–Coral (tanpa blok gelap), terminal Kasir visual + Struk Digital, CRUDS Kategori & Keuangan lengkap, perbaikan timezone filter tanggal & refresh mutex, kelengkapan OpenAPI `/api-docs`, Chatbot AI pojok kanan bawah (`reasoning: off`), serta ERD & Use Case sesuai SRS | 24 commit (`e5088eb` – terbaru) | Selesai & Live |
+
+## Ringkasan Penggunaan API (`Next.js Proxy Gateway`)
+
+Seluruh endpoint di bawah diakses melalui origin Web App (`https://0006-fana-pos-pws.vercel.app`) dan divalidasi oleh `src/proxy.ts` (`Bearer JWT` + `Rate Limit 60 req/menit`). Dokumentasi skema interaktif lengkap tersedia di `/api-docs` (`/api/openapi.json`).
+
+| Modul | Method & Path | Akses RBAC | Fungsi |
+|---|---|---|---|
+| **Health** | `GET /api/gateway/health` | Publik | Cek status Gateway & PostgreSQL cloud |
+| **Auth** | `POST /api/pos/auth/register`, `login`, `refresh`, `logout`, `GET /me` | Publik / Terautentikasi | Registrasi, login JWT, rotasi & revoke refresh token |
+| **Kategori** | `GET`, `POST /api/pos/kategori`, `GET`, `PUT`, `DELETE /api/pos/kategori/:id` | Lihat: Semua · Mutasi: Pemilik UMKM | CRUDS kategori produk |
+| **Produk & Stok** | `GET`, `POST /api/pos/produk`, `GET`, `PUT`, `DELETE /api/pos/produk/:id`, `PATCH /:id/stok` | Lihat: Semua · Mutasi: Pemilik UMKM | CRUDS produk & penyesuaian stok |
+| **Transaksi** | `GET`, `POST /api/pos/transaksi`, `GET`, `PUT`, `DELETE /api/pos/transaksi/:id` | Buat/Lihat: Semua · Batal/Hapus: Pemilik UMKM | Checkout atomik, kurangi/pulihkan stok, riwayat |
+| **Keuangan** | `GET`, `POST /api/pos/keuangan`, `GET`, `PUT`, `DELETE /api/pos/keuangan/:id` | Khusus Pemilik UMKM (`403` untuk Kasir) | CRUDS arus kas masuk & keluar |
+| **Laporan** | `GET /api/pos/laporan/dashboard`, `/api/pos/laporan/penjualan` | Khusus Pemilik UMKM (`403` untuk Kasir) | KPI, grafik harian, & produk terlaris |
+| **Chatbot AI** | `POST /api/chat` | Terautentikasi | Asisten AI OpenRouter SSE streaming + konteks toko live |
 
 ## Hasil Pengujian API dengan Aplikasi Postman Desktop
 
