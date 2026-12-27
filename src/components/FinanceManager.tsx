@@ -188,8 +188,8 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
   return (
     <div className="space-y-6">
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-violet-950 to-slate-900 p-6 text-white shadow-md lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-violet-200">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 p-6 text-white shadow-md lg:col-span-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200">
             Saldo Kas Bersih
           </p>
           <p className="mt-2.5 text-3xl font-bold tracking-tight">
@@ -201,17 +201,17 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
               <span>Pengeluaran ({100 - inflowPct}%)</span>
             </div>
             <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/15">
-              <div className="bg-emerald-400" style={{ width: `${inflowPct}%` }} />
+              <div className="bg-sky-400" style={{ width: `${inflowPct}%` }} />
               <div className="flex-1 bg-rose-400" />
             </div>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/50 p-6 shadow-xs lg:col-span-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700/80">
+        <div className="rounded-3xl border border-sky-200/80 bg-gradient-to-br from-white to-sky-50/50 p-6 shadow-xs lg:col-span-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-sky-700/80">
             Total Pemasukan
           </p>
-          <p className="mt-2.5 text-2xl font-bold text-emerald-700">
+          <p className="mt-2.5 text-2xl font-bold text-indigo-700">
             {formatRupiah(meta.total_pemasukan)}
           </p>
           <p className="mt-1 text-xs text-slate-500">Kas masuk &amp; penjualan</p>
@@ -232,7 +232,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
         <div
           className={`rounded-2xl border px-4 py-3 text-sm font-medium shadow-xs ${
             feedback.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+              ? 'border-sky-200 bg-sky-50 text-sky-800'
               : 'border-rose-200 bg-rose-50 text-rose-800'
           }`}
         >
@@ -293,7 +293,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
           />
           <button
             type="submit"
-            className="rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-emerald-700 hover:to-teal-700 sm:w-fit"
+            className="rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-indigo-700 hover:to-blue-700 sm:w-fit"
           >
             Simpan Catatan
           </button>
@@ -337,7 +337,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
               type="button"
               onClick={handleExportCsv}
               disabled={records.length === 0}
-              className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-50"
+              className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
             >
               Export CSV
             </button>
@@ -362,7 +362,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                     <span
                       className={`rounded-full px-2 py-0.5 font-semibold ${
                         rec.jenis === 'pemasukan'
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'bg-sky-50 text-sky-700'
                           : 'bg-rose-50 text-rose-600'
                       }`}
                     >
@@ -374,7 +374,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                 <div className="flex items-center gap-3">
                   <span
                     className={`font-bold ${
-                      rec.jenis === 'pemasukan' ? 'text-emerald-700' : 'text-rose-600'
+                      rec.jenis === 'pemasukan' ? 'text-indigo-700' : 'text-rose-600'
                     }`}
                   >
                     {rec.jenis === 'pemasukan' ? '+' : '-'}

@@ -136,13 +136,13 @@ export function DashboardOverview({
   return (
     <div className="space-y-6">
       {/* Executive Welcome Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-900 p-6 text-white shadow-lg sm:p-7">
-        <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-sky-400/10 blur-3xl" />
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 p-6 text-white shadow-lg sm:p-7">
+        <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-indigo-400/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-sky-400/15 blur-3xl" />
 
         <div className="relative flex flex-wrap items-center justify-between gap-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
               {todayFormatted}
             </p>
             <h2 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -158,7 +158,7 @@ export function DashboardOverview({
               <button
                 type="button"
                 onClick={() => onNavigateTab('kasir')}
-                className="rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-md transition hover:bg-emerald-400"
+                className="rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-950/40 transition hover:bg-indigo-400"
               >
                 + Buka Kasir Cepat
               </button>
@@ -194,7 +194,7 @@ export function DashboardOverview({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold ${
               health?.backend?.database?.connected
-                ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+                ? 'bg-sky-50 text-sky-700 ring-1 ring-sky-200'
                 : 'bg-amber-50 text-amber-700 ring-1 ring-amber-200'
             }`}
           >
@@ -204,13 +204,13 @@ export function DashboardOverview({
           <span className="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700">
             Upstream: {health?.gateway?.upstream_url || 'Local API'}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 font-semibold text-sky-700 ring-1 ring-sky-200/70">
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-700 ring-1 ring-indigo-200/70">
             <span>
               Rate Limit: {rateRem !== null && rateLimit ? `${rateRem}/${rateLimit} req` : '-'}
             </span>
-            <span className="h-1.5 w-12 overflow-hidden rounded-full bg-sky-200">
+            <span className="h-1.5 w-12 overflow-hidden rounded-full bg-indigo-200">
               <span
-                className="block h-full rounded-full bg-sky-600"
+                className="block h-full rounded-full bg-indigo-600"
                 style={{ width: `${ratePercent}%` }}
               />
             </span>
@@ -248,11 +248,11 @@ export function DashboardOverview({
         </div>
       ) : dashboard ? (
         <>
-          {/* Varied Asymmetric Bento KPI Grid */}
+          {/* Asymmetric Bento KPI Grid */}
           <div className="grid gap-4 lg:grid-cols-12">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 p-6 text-white shadow-md lg:col-span-5">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-600 p-6 text-white shadow-md shadow-indigo-600/20 lg:col-span-5">
               <div className="pointer-events-none absolute -right-10 -bottom-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-100">
+              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
                 Penjualan Hari Ini
               </p>
               <p className="mt-3 text-3xl font-bold tracking-tight">
@@ -268,7 +268,7 @@ export function DashboardOverview({
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Laba Bulan Ini
                 </p>
-                <p className="mt-2.5 text-2xl font-bold text-emerald-700">
+                <p className="mt-2.5 text-2xl font-bold text-indigo-700">
                   {formatRupiah(dashboard.laba_bulan_ini)}
                 </p>
               </div>
@@ -279,7 +279,7 @@ export function DashboardOverview({
                 </div>
                 <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="bg-emerald-500"
+                    className="bg-indigo-600"
                     style={{
                       width: `${
                         dashboard.pemasukan_bulan_ini + dashboard.pengeluaran_bulan_ini > 0
@@ -299,7 +299,7 @@ export function DashboardOverview({
             </div>
 
             <div className="grid grid-cols-2 gap-4 lg:col-span-3 lg:grid-cols-1">
-              <div className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-white to-sky-50/60 p-4 shadow-xs">
+              <div className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-white to-sky-50/70 p-4 shadow-xs">
                 <p className="text-xs font-semibold uppercase tracking-wide text-sky-700/80">
                   Total Produk
                 </p>
@@ -309,8 +309,8 @@ export function DashboardOverview({
                 <p className="text-[11px] text-slate-500">SKU aktif PostgreSQL</p>
               </div>
 
-              <div className="rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white to-rose-50/60 p-4 shadow-xs">
-                <p className="text-xs font-semibold uppercase tracking-wide text-rose-700/80">
+              <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white to-amber-50/70 p-4 shadow-xs">
+                <p className="text-xs font-semibold uppercase tracking-wide text-amber-700/80">
                   Stok Menipis (&le; 5)
                 </p>
                 <p className="mt-1.5 text-2xl font-bold text-rose-600">
@@ -330,7 +330,7 @@ export function DashboardOverview({
                 </span>
               </div>
               {dashboard.produk_stok_menipis.length === 0 ? (
-                <p className="mt-4 rounded-2xl bg-emerald-50/70 p-4 text-sm font-medium text-emerald-800">
+                <p className="mt-4 rounded-2xl bg-sky-50/70 p-4 text-sm font-medium text-sky-800">
                   Semua stok produk aman.
                 </p>
               ) : (
@@ -347,7 +347,7 @@ export function DashboardOverview({
                             <p className="font-semibold text-slate-800">{item.nama_produk}</p>
                             <p className="font-mono text-xs text-slate-400">{item.kode_produk}</p>
                           </div>
-                          <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-700">
+                          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
                             Sisa {item.stok} {item.satuan}
                           </span>
                         </div>
@@ -392,7 +392,7 @@ export function DashboardOverview({
                             className={`rounded-md px-2 py-0.5 font-semibold ${
                               trx.status === 'dibatalkan'
                                 ? 'bg-rose-50 text-rose-600'
-                                : 'bg-emerald-50 text-emerald-700'
+                                : 'bg-sky-50 text-sky-700'
                             }`}
                           >
                             {trx.status}

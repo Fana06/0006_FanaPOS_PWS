@@ -244,7 +244,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
             type="button"
             onClick={handleExportCsv}
             disabled={!report || report.produk_terlaris.length === 0}
-            className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-50"
+            className="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
           >
             Export CSV
           </button>
@@ -258,8 +258,8 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
       ) : report ? (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-3xl bg-gradient-to-br from-slate-900 to-rose-950 p-5 text-white shadow-md">
-              <p className="text-xs font-semibold uppercase tracking-wide text-rose-200">
+            <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-900 p-5 text-white shadow-md">
+              <p className="text-xs font-semibold uppercase tracking-wide text-sky-200">
                 Total Penjualan
               </p>
               <p className="mt-2.5 text-2xl font-bold">
@@ -278,11 +278,11 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
               </p>
               <p className="mt-1 text-xs text-slate-500">Nilai per struk</p>
             </div>
-            <div className="rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/50 p-5 shadow-xs">
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700/80">
+            <div className="rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-white to-indigo-50/50 p-5 shadow-xs">
+              <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80">
                 Laba Bersih
               </p>
-              <p className="mt-2.5 text-2xl font-bold text-emerald-700">
+              <p className="mt-2.5 text-2xl font-bold text-indigo-700">
                 {formatRupiah(report.ringkasan.laba_bersih)}
               </p>
               <p className="mt-1 text-xs text-slate-500">Pemasukan dikurangi biaya</p>
@@ -313,7 +313,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                       </span>
                       <div className="flex h-28 w-full max-w-[44px] items-end rounded-xl bg-slate-100 p-1">
                         <div
-                          className="w-full rounded-lg bg-gradient-to-t from-emerald-600 to-teal-400 transition-all"
+                          className="w-full rounded-lg bg-gradient-to-t from-indigo-600 to-sky-400 transition-all"
                           style={{ height: `${barPct}%` }}
                           title={`${d.tanggal}: ${d.jumlah_transaksi} transaksi`}
                         />
@@ -346,7 +346,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                       <li key={item.id_produk} className="space-y-1.5 text-sm">
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-[11px] font-bold text-white">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-[11px] font-bold text-white">
                               #{idx + 1}
                             </span>
                             <div>
@@ -362,7 +362,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500"
+                            className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-sky-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -401,7 +401,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-sky-500"
+                            className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500"
                             style={{ width: `${sharePct}%` }}
                           />
                         </div>
