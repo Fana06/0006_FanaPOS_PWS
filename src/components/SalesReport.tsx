@@ -147,7 +147,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
 
   if (rbacError) {
     return (
-      <div className="rounded-2xl border border-[#e6d5b8] bg-[#f8f1e5] p-5 text-sm text-[#6b4414]">
+      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
         <p className="font-semibold">Demonstrasi Kontrol RBAC Aktif</p>
         <p className="mt-1">{rbacError}</p>
       </div>
@@ -174,13 +174,13 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-stone-200 bg-white p-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-zinc-900">
+            <h3 className="text-sm font-bold text-slate-900">
               Laporan Penjualan &amp; Analitik Produk
             </h3>
-            <p className="mt-0.5 text-xs text-stone-500">
+            <p className="mt-0.5 text-xs text-slate-500">
               Agregasi transaksi, detail_transaksi, dan catatan_keuangan PostgreSQL.
             </p>
           </div>
@@ -188,53 +188,53 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
             <button
               type="button"
               onClick={() => applyPreset('today')}
-              className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               Hari Ini
             </button>
             <button
               type="button"
               onClick={() => applyPreset('7d')}
-              className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               7 Hari
             </button>
             <button
               type="button"
               onClick={() => applyPreset('month')}
-              className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               Bulan Ini
             </button>
             <button
               type="button"
               onClick={() => applyPreset('all')}
-              className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               Semua
             </button>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <input
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs text-zinc-900"
+              className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900"
             />
-            <span className="text-xs text-stone-400">s/d</span>
+            <span className="text-xs text-slate-400">s/d</span>
             <input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs text-zinc-900"
+              className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900"
             />
             <button
               type="button"
               onClick={() => void loadReport(startDate, endDate)}
-              className="rounded-xl bg-[#1c1b1a] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
+              className="rounded-xl bg-[#1e293b] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
             >
               Terapkan Filter
             </button>
@@ -244,7 +244,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
             type="button"
             onClick={handleExportCsv}
             disabled={!report || report.produk_terlaris.length === 0}
-            className="rounded-xl border border-stone-300 bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-800 hover:bg-stone-200 disabled:opacity-50"
+            className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-50"
           >
             Export CSV
           </button>
@@ -252,48 +252,48 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-stone-200 bg-white p-10 text-center text-sm text-stone-500">
+        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           Memuat laporan penjualan...
         </div>
       ) : report ? (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl bg-[#1c1b1a] p-5 text-white">
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">
+            <div className="rounded-2xl bg-[#2563eb] p-5 text-white">
+              <p className="text-xs font-semibold uppercase tracking-wide text-blue-100">
                 Total Penjualan
               </p>
               <p className="mt-2.5 text-2xl font-bold">
                 {formatRupiah(report.ringkasan.total_penjualan)}
               </p>
-              <p className="mt-1 text-xs text-stone-300">
+              <p className="mt-1 text-xs text-blue-100">
                 {report.ringkasan.jumlah_transaksi} transaksi selesai
               </p>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-white p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Rata-rata Transaksi
               </p>
-              <p className="mt-2.5 text-2xl font-bold text-zinc-900">
+              <p className="mt-2.5 text-2xl font-bold text-slate-900">
                 {formatRupiah(report.ringkasan.rata_rata_transaksi)}
               </p>
-              <p className="mt-1 text-xs text-stone-500">Nilai per struk</p>
+              <p className="mt-1 text-xs text-slate-500">Nilai per struk</p>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-[#f9f8f4] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+            <div className="rounded-2xl border border-blue-200 bg-[#eff6ff] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#1d4ed8]">
                 Laba Bersih
               </p>
-              <p className="mt-2.5 text-2xl font-bold text-[#2c3e50]">
+              <p className="mt-2.5 text-2xl font-bold text-[#2563eb]">
                 {formatRupiah(report.ringkasan.laba_bersih)}
               </p>
-              <p className="mt-1 text-xs text-stone-500">Pemasukan dikurangi biaya</p>
+              <p className="mt-1 text-xs text-slate-500">Pemasukan dikurangi biaya</p>
             </div>
           </div>
 
           {/* Daily Sales Chart */}
-          <div className="rounded-2xl border border-stone-200 bg-white p-5">
-            <h4 className="text-sm font-bold text-zinc-900">Grafik Penjualan Harian</h4>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h4 className="text-sm font-bold text-slate-900">Grafik Penjualan Harian</h4>
             {report.penjualan_harian.length === 0 ? (
-              <p className="mt-4 rounded-xl bg-stone-50 p-4 text-sm text-stone-500">
+              <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
                 Belum ada transaksi pada rentang tanggal yang dipilih.
               </p>
             ) : (
@@ -308,17 +308,17 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                       key={d.tanggal}
                       className="flex min-w-[64px] flex-1 flex-col items-center gap-1.5"
                     >
-                      <span className="text-[10px] font-bold text-zinc-700">
+                      <span className="text-[10px] font-bold text-slate-700">
                         {formatRupiah(d.total_penjualan)}
                       </span>
-                      <div className="flex h-28 w-full max-w-[44px] items-end rounded-lg bg-stone-100 p-1">
+                      <div className="flex h-28 w-full max-w-[44px] items-end rounded-lg bg-slate-100 p-1">
                         <div
-                          className="w-full rounded bg-[#2c3e50] transition-all"
+                          className="w-full rounded bg-[#2563eb] transition-all"
                           style={{ height: `${barPct}%` }}
                           title={`${d.tanggal}: ${d.jumlah_transaksi} transaksi`}
                         />
                       </div>
-                      <span className="font-mono text-[10px] text-stone-500">
+                      <span className="font-mono text-[10px] text-slate-500">
                         {String(d.tanggal).slice(5, 10)}
                       </span>
                     </div>
@@ -329,10 +329,10 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5">
-              <h4 className="text-sm font-bold text-zinc-900">Produk Terlaris</h4>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h4 className="text-sm font-bold text-slate-900">Produk Terlaris</h4>
               {report.produk_terlaris.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-stone-50 p-4 text-sm text-stone-500">
+                <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
                   Belum ada data penjualan produk.
                 </p>
               ) : (
@@ -346,23 +346,23 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                       <li key={item.id_produk} className="space-y-1.5 text-sm">
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#1c1b1a] text-[11px] font-bold text-white">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#2563eb] text-[11px] font-bold text-white">
                               #{idx + 1}
                             </span>
                             <div>
-                              <p className="font-semibold text-zinc-900">{item.nama_produk}</p>
-                              <p className="text-xs text-stone-500">
+                              <p className="font-semibold text-slate-900">{item.nama_produk}</p>
+                              <p className="text-xs text-slate-500">
                                 {item.kode_produk} &bull; {item.total_terjual} {item.satuan} terjual
                               </p>
                             </div>
                           </div>
-                          <span className="font-bold text-zinc-900">
+                          <span className="font-bold text-slate-900">
                             {formatRupiah(item.total_pendapatan)}
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                           <div
-                            className="h-full rounded-full bg-[#2c3e50]"
+                            className="h-full rounded-full bg-[#2563eb]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -373,10 +373,10 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
               )}
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5">
-              <h4 className="text-sm font-bold text-zinc-900">Distribusi Metode Bayar</h4>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h4 className="text-sm font-bold text-slate-900">Distribusi Metode Bayar</h4>
               {report.metode_bayar.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-stone-50 p-4 text-sm text-stone-500">
+                <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
                   Belum ada data metode bayar.
                 </p>
               ) : (
@@ -390,18 +390,18 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                       <li key={m.metode_bayar} className="space-y-1.5 text-sm">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="font-semibold text-zinc-900">{m.metode_bayar}</p>
-                            <p className="text-xs text-stone-500">
+                            <p className="font-semibold text-slate-900">{m.metode_bayar}</p>
+                            <p className="text-xs text-slate-500">
                               {m.jumlah_transaksi} transaksi ({sharePct}%)
                             </p>
                           </div>
-                          <span className="font-bold text-zinc-900">
+                          <span className="font-bold text-slate-900">
                             {formatRupiah(m.total_penjualan)}
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                           <div
-                            className="h-full rounded-full bg-[#b85038]"
+                            className="h-full rounded-full bg-[#0284c7]"
                             style={{ width: `${sharePct}%` }}
                           />
                         </div>

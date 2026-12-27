@@ -259,33 +259,33 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
 
   return (
     <div className="space-y-6">
-      {/* Matte Inventory Summary Pills */}
+      {/* Matte Inventory Summary Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-stone-200 bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             Total SKU
           </p>
-          <p className="mt-1.5 text-2xl font-bold text-zinc-900">{products.length}</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900">{products.length}</p>
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-[#eff2f5] p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#394b59]">
+        <div className="rounded-2xl border border-sky-200 bg-[#f0f9ff] p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#0369a1]">
             Total Unit Stok
           </p>
-          <p className="mt-1.5 text-2xl font-bold text-zinc-900">{totalUnits}</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900">{totalUnits}</p>
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-[#f9f8f4] p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+        <div className="rounded-2xl border border-blue-200 bg-[#eff6ff] p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#1d4ed8]">
             Nilai Inventaris
           </p>
-          <p className="mt-1.5 text-2xl font-bold text-[#2c3e50]">
+          <p className="mt-1.5 text-2xl font-bold text-[#2563eb]">
             {formatRupiah(totalInventoryValue)}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#e6d5c8] bg-[#faf3ef] p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#8c4330]">
+        <div className="rounded-2xl border border-amber-200 bg-[#fffbeb] p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#b45309]">
             Perlu Restock
           </p>
-          <p className="mt-1.5 text-2xl font-bold text-[#a6442c]">{lowStockCount}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#dc2626]">{lowStockCount}</p>
         </div>
       </div>
 
@@ -293,8 +293,8 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
         <div
           className={`rounded-xl border px-4 py-3 text-sm font-medium ${
             feedback.type === 'ok'
-              ? 'border-stone-300 bg-stone-100 text-zinc-900'
-              : 'border-[#e5c2bd] bg-[#faf0ee] text-[#8b3a2e]'
+              ? 'border-blue-200 bg-blue-50 text-blue-800'
+              : 'border-red-200 bg-red-50 text-red-700'
           }`}
         >
           {feedback.text}
@@ -302,12 +302,12 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
       )}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <h3 className="text-sm font-bold text-zinc-900">Tambah Kategori</h3>
-          <p className="mt-0.5 text-xs text-stone-500">RBAC: Pemilik UMKM</p>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h3 className="text-sm font-bold text-slate-900">Tambah Kategori</h3>
+          <p className="mt-0.5 text-xs text-slate-500">RBAC: Pemilik UMKM</p>
           <form onSubmit={handleAddCategory} className="mt-4 space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-stone-600">
+              <label className="mb-1 block text-xs font-medium text-slate-600">
                 Nama Kategori
               </label>
               <input
@@ -316,11 +316,11 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 placeholder="Mis. Snack & Cemilan"
                 value={newKatNama}
                 onChange={(e) => setNewKatNama(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-stone-600">
+              <label className="mb-1 block text-xs font-medium text-slate-600">
                 Deskripsi (Opsional)
               </label>
               <input
@@ -328,31 +328,31 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 placeholder="Deskripsi singkat"
                 value={newKatDesc}
                 onChange={(e) => setNewKatDesc(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#1c1b1a] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
+              className="w-full rounded-xl bg-[#1e293b] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
             >
               Simpan Kategori
             </button>
           </form>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-5 lg:col-span-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-zinc-900">
+              <h3 className="text-sm font-bold text-slate-900">
                 {editingId !== null ? 'Edit Produk' : 'Tambah Produk Baru'}
               </h3>
-              <p className="mt-0.5 text-xs text-stone-500">RBAC: Pemilik UMKM</p>
+              <p className="mt-0.5 text-xs text-slate-500">RBAC: Pemilik UMKM</p>
             </div>
             {editingId !== null && (
               <button
                 type="button"
                 onClick={resetProductForm}
-                className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-600 hover:bg-stone-200"
+                className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-200"
               >
                 Batal Edit
               </button>
@@ -360,18 +360,18 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
           </div>
           <form onSubmit={handleSaveProduct} className="mt-4 grid gap-3 sm:grid-cols-6">
             <div>
-              <label className="mb-1 block text-xs font-medium text-stone-600">Kode</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600">Kode</label>
               <input
                 type="text"
                 required
                 placeholder="PRD-01"
                 value={kode}
                 onChange={(e) => setKode(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-stone-600">
+              <label className="mb-1 block text-xs font-medium text-slate-600">
                 Nama Produk
               </label>
               <input
@@ -380,15 +380,15 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 placeholder="Nama produk"
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-stone-600">Kategori</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600">Kategori</label>
               <select
                 value={idKategori}
                 onChange={(e) => setIdKategori(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
               >
                 {categories.map((cat) => (
                   <option key={cat.id_kategori} value={cat.id_kategori}>
@@ -398,7 +398,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-stone-600">Harga (Rp)</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600">Harga (Rp)</label>
               <input
                 type="number"
                 min={0}
@@ -406,35 +406,35 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 placeholder="10000"
                 value={harga}
                 onChange={(e) => setHarga(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
               />
             </div>
             <div className="flex gap-2">
               <div className="flex-1">
-                <label className="mb-1 block text-xs font-medium text-stone-600">Stok</label>
+                <label className="mb-1 block text-xs font-medium text-slate-600">Stok</label>
                 <input
                   type="number"
                   min={0}
                   required
                   value={stok}
                   onChange={(e) => setStok(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-2.5 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                  className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
                 />
               </div>
               <div className="flex-1">
-                <label className="mb-1 block text-xs font-medium text-stone-600">Satuan</label>
+                <label className="mb-1 block text-xs font-medium text-slate-600">Satuan</label>
                 <input
                   type="text"
                   required
                   value={satuan}
                   onChange={(e) => setSatuan(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-2.5 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900"
+                  className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
                 />
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-6">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-medium text-stone-400">Satuan cepat:</span>
+                <span className="text-[11px] font-medium text-slate-400">Satuan cepat:</span>
                 {SATUAN_PRESETS.map((preset) => (
                   <button
                     key={preset}
@@ -442,8 +442,8 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                     onClick={() => setSatuan(preset)}
                     className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
                       satuan === preset
-                        ? 'bg-[#1c1b1a] text-white'
-                        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                        ? 'bg-[#2563eb] text-white'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
                     {preset}
@@ -453,7 +453,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
               <button
                 type="submit"
                 disabled={!idKategori}
-                className="rounded-xl bg-[#b85038] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9e422c] disabled:opacity-50"
+                className="rounded-xl bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] disabled:opacity-50"
               >
                 {editingId !== null ? 'Perbarui Produk' : 'Simpan Produk'}
               </button>
@@ -462,11 +462,11 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
         </div>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-bold text-zinc-900">Daftar Produk</h3>
-            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-700">
+            <h3 className="text-sm font-bold text-slate-900">Daftar Produk</h3>
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
               {products.length} item
             </span>
           </div>
@@ -478,7 +478,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 setFilterKategori(nextKat);
                 void loadCatalog(search, nextKat, onlyLowStock);
               }}
-              className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-900"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
             >
               <option value="">Semua Kategori</option>
               {categories.map((cat) => (
@@ -487,7 +487,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 </option>
               ))}
             </select>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-stone-700">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
               <input
                 type="checkbox"
                 checked={onlyLowStock}
@@ -504,12 +504,12 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama atau kode..."
-              className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs text-zinc-900 outline-none focus:border-zinc-900"
+              className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-blue-600"
             />
             <button
               type="button"
               onClick={() => void loadCatalog(search, filterKategori, onlyLowStock)}
-              className="rounded-xl bg-[#1c1b1a] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
+              className="rounded-xl bg-[#1e293b] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
             >
               Cari
             </button>
@@ -517,7 +517,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
               type="button"
               onClick={handleExportCsv}
               disabled={products.length === 0}
-              className="rounded-xl border border-stone-300 bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-800 transition hover:bg-stone-200 disabled:opacity-50"
+              className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50"
             >
               Export CSV
             </button>
@@ -527,7 +527,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-stone-200 text-xs font-semibold uppercase tracking-wide text-stone-400">
+              <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wide text-slate-400">
                 <th className="py-2.5 pr-3">Kode</th>
                 <th className="py-2.5 pr-3">Nama Produk</th>
                 <th className="py-2.5 pr-3">Kategori</th>
@@ -536,25 +536,25 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 <th className="py-2.5 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-slate-100">
               {products.map((p) => (
-                <tr key={p.id_produk} className="transition hover:bg-stone-50">
+                <tr key={p.id_produk} className="transition hover:bg-slate-50">
                   <td className="py-3 pr-3">
-                    <span className="rounded bg-stone-100 px-2 py-0.5 font-mono text-xs font-semibold text-stone-700">
+                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
                       {p.kode_produk}
                     </span>
                   </td>
-                  <td className="py-3 pr-3 font-semibold text-zinc-900">{p.nama_produk}</td>
-                  <td className="py-3 pr-3 text-stone-600">{p.nama_kategori}</td>
-                  <td className="py-3 pr-3 font-semibold text-zinc-900">
+                  <td className="py-3 pr-3 font-semibold text-slate-900">{p.nama_produk}</td>
+                  <td className="py-3 pr-3 text-slate-600">{p.nama_kategori}</td>
+                  <td className="py-3 pr-3 font-semibold text-slate-900">
                     {formatRupiah(p.harga)}
                   </td>
                   <td className="py-3 pr-3">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         p.stok <= 5
-                          ? 'bg-[#f5e3db] text-[#943f2c]'
-                          : 'bg-[#eff2f5] text-[#2c3e50]'
+                          ? 'bg-red-50 text-red-700'
+                          : 'bg-blue-50 text-blue-700'
                       }`}
                     >
                       {p.stok} {p.satuan}
@@ -565,35 +565,35 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                       <button
                         type="button"
                         onClick={() => void adjustStock(p.id_produk, 5)}
-                        className="rounded-lg border border-stone-300 bg-stone-100 px-2 py-1 text-xs font-semibold text-zinc-800 hover:bg-stone-200"
+                        className="rounded-lg border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100"
                       >
                         +5
                       </button>
                       <button
                         type="button"
                         onClick={() => void adjustStock(p.id_produk, 1)}
-                        className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
                         +1
                       </button>
                       <button
                         type="button"
                         onClick={() => void adjustStock(p.id_produk, -1)}
-                        className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
                         -1
                       </button>
                       <button
                         type="button"
                         onClick={() => startEditProduct(p)}
-                        className="rounded-lg border border-stone-300 bg-[#eff2f5] px-2.5 py-1 text-xs font-semibold text-[#2c3e50] hover:bg-[#e1e7ec]"
+                        className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100"
                       >
                         Edit
                       </button>
                       <button
                         type="button"
                         onClick={() => void deleteProduct(p.id_produk)}
-                        className="rounded-lg border border-[#e5c2bd] bg-[#faf0ee] px-2.5 py-1 text-xs font-semibold text-[#9d4330] hover:bg-[#f2dcd8]"
+                        className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-100"
                       >
                         Hapus
                       </button>
