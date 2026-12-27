@@ -90,35 +90,32 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/70 lg:grid-cols-12">
-      <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 p-8 text-white lg:col-span-5 lg:p-10">
-        <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-indigo-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-16 h-60 w-60 rounded-full bg-sky-400/15 blur-3xl" />
-
-        <div className="relative">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-200">
-            <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
+    <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border border-stone-300 bg-white lg:grid-cols-12">
+      <div className="flex flex-col justify-between bg-[#1c1b1a] p-8 text-stone-100 lg:col-span-5 lg:p-10">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-md border border-stone-700 bg-stone-800 px-3 py-1 text-xs font-medium text-stone-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c96a4b]" />
             FanaPOS Web Service + AI
           </div>
 
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-white">
             Kasir Digital &amp; Analitik UMKM Modern
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          <p className="mt-3 text-sm leading-relaxed text-stone-400">
             Kelola katalog produk, transaksi kasir visual, arus keuangan, dan asisten bisnis berbasis AI OpenRouter dalam satu platform POS terintegrasi.
           </p>
         </div>
 
-        <div className="relative mt-8 space-y-3">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs">
-            <p className="text-xs font-semibold text-indigo-300">API Gateway &amp; RBAC</p>
-            <p className="mt-0.5 text-xs text-slate-300">
+        <div className="mt-8 space-y-3">
+          <div className="rounded-xl border border-stone-700/80 bg-stone-800/70 p-3.5">
+            <p className="text-xs font-semibold text-stone-100">API Gateway &amp; RBAC</p>
+            <p className="mt-0.5 text-xs text-stone-400">
               Validasi Bearer JWT HMAC-SHA256, rate limiting, dan pemisahan hak akses Pemilik UMKM vs Kasir.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs">
-            <p className="text-xs font-semibold text-sky-300">PostgreSQL Cloud &amp; AI</p>
-            <p className="mt-0.5 text-xs text-slate-300">
+          <div className="rounded-xl border border-stone-700/80 bg-stone-800/70 p-3.5">
+            <p className="text-xs font-semibold text-stone-100">PostgreSQL Cloud &amp; AI</p>
+            <p className="mt-0.5 text-xs text-stone-400">
               Sinkronisasi real-time Supabase PostgreSQL serta insight penjualan streaming dari OpenRouter.ai.
             </p>
           </div>
@@ -128,32 +125,32 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
       <div className="p-7 sm:p-10 lg:col-span-7">
         <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
               {mode === 'login' ? 'Masuk ke FanaPOS' : 'Daftar Akun UMKM'}
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-stone-500">
               Seluruh request melewati Next.js Proxy Gateway menuju REST API FanaPOS.
             </p>
           </div>
           <Link
             href="/api-docs"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-200"
           >
             Swagger UI
           </Link>
         </div>
 
-        <div className="mb-6 grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1.5">
+        <div className="mb-6 grid grid-cols-2 gap-1.5 rounded-xl bg-stone-100 p-1">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError(null);
             }}
-            className={`rounded-xl py-2.5 text-sm font-semibold transition ${
+            className={`rounded-lg py-2 text-sm font-semibold transition ${
               mode === 'login'
-                ? 'bg-white text-indigo-700 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-zinc-900 ring-1 ring-stone-200'
+                : 'text-stone-600 hover:text-zinc-900'
             }`}
           >
             Login
@@ -164,10 +161,10 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
               setMode('register');
               setError(null);
             }}
-            className={`rounded-xl py-2.5 text-sm font-semibold transition ${
+            className={`rounded-lg py-2 text-sm font-semibold transition ${
               mode === 'register'
-                ? 'bg-white text-indigo-700 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-zinc-900 ring-1 ring-stone-200'
+                : 'text-stone-600 hover:text-zinc-900'
             }`}
           >
             Register
@@ -175,13 +172,13 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+          <div className="mb-4 rounded-xl border border-[#e5c2bd] bg-[#faf0ee] px-4 py-3 text-sm font-medium text-[#8b3a2e]">
             {error}
           </div>
         )}
 
         {info && (
-          <div className="mb-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-medium text-sky-700">
+          <div className="mb-4 rounded-xl border border-stone-300 bg-stone-100 px-4 py-3 text-sm font-medium text-stone-800">
             {info}
           </div>
         )}
@@ -191,7 +188,7 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
             <>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-stone-700">
                     Nama Lengkap
                   </label>
                   <input
@@ -200,12 +197,12 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
                     value={namaLengkap}
                     onChange={(e) => setNamaLengkap(e.target.value)}
                     placeholder="Contoh: Aquilla Faza"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full rounded-xl border border-stone-300 bg-stone-50/40 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-stone-700">
                     Nama Usaha
                   </label>
                   <input
@@ -214,19 +211,19 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
                     value={namaUsaha}
                     onChange={(e) => setNamaUsaha(e.target.value)}
                     placeholder="Contoh: Warung Fana"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full rounded-xl border border-stone-300 bg-stone-50/40 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:bg-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label className="mb-1.5 block text-xs font-semibold text-stone-700">
                   Peran (RBAC)
                 </label>
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value as 'Pemilik UMKM' | 'Kasir')}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900"
                 >
                   <option value="Pemilik UMKM">Pemilik UMKM (Full Akses)</option>
                   <option value="Kasir">Kasir (Katalog &amp; Transaksi)</option>
@@ -235,7 +232,7 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
 
               {role === 'Kasir' && (
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-stone-700">
                     Email Pemilik UMKM (Opsional, untuk sinkron katalog)
                   </label>
                   <input
@@ -243,7 +240,7 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
                     value={ownerEmail}
                     onChange={(e) => setOwnerEmail(e.target.value)}
                     placeholder="owner@fanapos.local"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full rounded-xl border border-stone-300 bg-stone-50/40 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:bg-white"
                   />
                 </div>
               )}
@@ -251,19 +248,19 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
           )}
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">Email</label>
+            <label className="mb-1.5 block text-xs font-semibold text-stone-700">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="owner@fanapos.local"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-xl border border-stone-300 bg-stone-50/40 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">Password</label>
+            <label className="mb-1.5 block text-xs font-semibold text-stone-700">Password</label>
             <input
               type="password"
               required
@@ -271,41 +268,41 @@ export function AuthPanel({ onSuccess }: AuthPanelProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimal 6 karakter"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-xl border border-stone-300 bg-stone-50/40 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:bg-white"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 transition hover:from-indigo-700 hover:to-blue-700 disabled:opacity-50"
+            className="w-full rounded-xl bg-[#b85038] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9e422c] disabled:opacity-50"
           >
             {loading ? 'Memproses...' : mode === 'login' ? 'Masuk Sekarang' : 'Buat Akun'}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-200 pt-5">
-          <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="mt-6 border-t border-stone-200 pt-5">
+          <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-stone-400">
             Akun Demo Seed (Uji RBAC)
           </p>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => fillDemo('owner@fanapos.local')}
-              className="rounded-xl border border-indigo-200 bg-indigo-50/80 px-3 py-2 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100"
+              className="rounded-lg border border-stone-300 bg-stone-100 px-3 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-stone-200"
             >
               Demo Pemilik UMKM
             </button>
             <button
               type="button"
               onClick={() => fillDemo('kasir@fanapos.local')}
-              className="rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs font-semibold text-amber-800 transition hover:bg-amber-100"
+              className="rounded-lg border border-[#e6d5b8] bg-[#f8f1e5] px-3 py-2 text-xs font-semibold text-[#7d5118] transition hover:bg-[#f1e5d0]"
             >
               Demo Kasir (RBAC)
             </button>
             <Link
               href="/api-docs"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+              className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-100"
             >
               Buka Swagger (/api-docs)
             </Link>

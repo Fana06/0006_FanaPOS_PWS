@@ -135,20 +135,17 @@ export function DashboardOverview({
 
   return (
     <div className="space-y-6">
-      {/* Executive Welcome Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 p-6 text-white shadow-lg sm:p-7">
-        <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-indigo-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-sky-400/15 blur-3xl" />
-
-        <div className="relative flex flex-wrap items-center justify-between gap-5">
+      {/* Matte Welcome Hero */}
+      <section className="rounded-2xl bg-[#1c1b1a] p-6 text-white sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
               {todayFormatted}
             </p>
             <h2 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
               Halo, {session.user.nama_lengkap}
             </h2>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-stone-300">
               Pantau performa <span className="font-semibold text-white">{session.user.nama_usaha}</span> atau langsung buka terminal kasir.
             </p>
           </div>
@@ -158,28 +155,28 @@ export function DashboardOverview({
               <button
                 type="button"
                 onClick={() => onNavigateTab('kasir')}
-                className="rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-950/40 transition hover:bg-indigo-400"
+                className="rounded-xl bg-[#b85038] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#9e422c]"
               >
                 + Buka Kasir Cepat
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateTab('produk')}
-                className="rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+                className="rounded-xl border border-stone-700 bg-stone-800 px-3.5 py-2.5 text-xs font-semibold text-stone-200 transition hover:bg-stone-700"
               >
                 Kelola Produk
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateTab('keuangan')}
-                className="rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+                className="rounded-xl border border-stone-700 bg-stone-800 px-3.5 py-2.5 text-xs font-semibold text-stone-200 transition hover:bg-stone-700"
               >
                 Catat Kas
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateTab('laporan')}
-                className="rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+                className="rounded-xl border border-stone-700 bg-stone-800 px-3.5 py-2.5 text-xs font-semibold text-stone-200 transition hover:bg-stone-700"
               >
                 Lihat Laporan
               </button>
@@ -189,28 +186,28 @@ export function DashboardOverview({
       </section>
 
       {/* Gateway Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4">
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-semibold ${
               health?.backend?.database?.connected
-                ? 'bg-sky-50 text-sky-700 ring-1 ring-sky-200'
-                : 'bg-amber-50 text-amber-700 ring-1 ring-amber-200'
+                ? 'border-stone-300 bg-stone-100 text-stone-800'
+                : 'border-[#e6d5b8] bg-[#f8f1e5] text-[#7d5118]'
             }`}
           >
-            <span className="h-2 w-2 rounded-full bg-current" />
+            <span className="h-2 w-2 rounded-full bg-[#3f624d]" />
             PostgreSQL: {health?.backend?.database?.connected ? 'Connected' : 'Checking'}
           </span>
-          <span className="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700">
+          <span className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 font-medium text-stone-700">
             Upstream: {health?.gateway?.upstream_url || 'Local API'}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-700 ring-1 ring-indigo-200/70">
+          <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-[#eff2f5] px-3 py-1.5 font-semibold text-[#2c3e50]">
             <span>
               Rate Limit: {rateRem !== null && rateLimit ? `${rateRem}/${rateLimit} req` : '-'}
             </span>
-            <span className="h-1.5 w-12 overflow-hidden rounded-full bg-indigo-200">
+            <span className="h-1.5 w-12 overflow-hidden rounded-full bg-stone-300">
               <span
-                className="block h-full rounded-full bg-indigo-600"
+                className="block h-full rounded-full bg-[#2c3e50]"
                 style={{ width: `${ratePercent}%` }}
               />
             </span>
@@ -221,14 +218,14 @@ export function DashboardOverview({
           <button
             type="button"
             onClick={() => void copyGatewayUrl()}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            className="rounded-xl border border-stone-300 bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-200"
           >
             {copiedGateway ? 'URL Tersalin ✓' : 'Salin Upstream URL'}
           </button>
           <button
             type="button"
             onClick={() => void loadData()}
-            className="rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+            className="rounded-xl bg-[#1c1b1a] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
           >
             Muat Ulang
           </button>
@@ -236,50 +233,49 @@ export function DashboardOverview({
       </div>
 
       {rbacNotice && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/90 p-5 text-sm text-amber-900 shadow-xs">
+        <div className="rounded-2xl border border-[#e6d5b8] bg-[#f8f1e5] p-5 text-sm text-[#6b4414]">
           <p className="font-semibold">Demonstrasi Kontrol RBAC Aktif</p>
           <p className="mt-1">{rbacNotice}</p>
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-10 text-center text-sm text-slate-500 shadow-xs">
+        <div className="rounded-2xl border border-stone-200 bg-white p-10 text-center text-sm text-stone-500">
           Memuat data dashboard dari PostgreSQL melalui Gateway...
         </div>
       ) : dashboard ? (
         <>
-          {/* Asymmetric Bento KPI Grid */}
+          {/* Matte Bento KPI Grid */}
           <div className="grid gap-4 lg:grid-cols-12">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-600 p-6 text-white shadow-md shadow-indigo-600/20 lg:col-span-5">
-              <div className="pointer-events-none absolute -right-10 -bottom-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
+            <div className="rounded-2xl bg-[#2c3e50] p-6 text-white lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                 Penjualan Hari Ini
               </p>
               <p className="mt-3 text-3xl font-bold tracking-tight">
                 {formatRupiah(dashboard.penjualan_hari_ini)}
               </p>
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">
                 <span>{dashboard.transaksi_hari_ini} transaksi selesai</span>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-4">
+            <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 lg:col-span-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                   Laba Bulan Ini
                 </p>
-                <p className="mt-2.5 text-2xl font-bold text-indigo-700">
+                <p className="mt-2.5 text-2xl font-bold text-zinc-900">
                   {formatRupiah(dashboard.laba_bulan_ini)}
                 </p>
               </div>
               <div className="mt-4 space-y-1.5 text-xs">
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-stone-600">
                   <span>Masuk: {formatRupiah(dashboard.pemasukan_bulan_ini)}</span>
                   <span>Keluar: {formatRupiah(dashboard.pengeluaran_bulan_ini)}</span>
                 </div>
-                <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-stone-200">
                   <div
-                    className="bg-indigo-600"
+                    className="bg-[#2c3e50]"
                     style={{
                       width: `${
                         dashboard.pemasukan_bulan_ini + dashboard.pengeluaran_bulan_ini > 0
@@ -293,44 +289,44 @@ export function DashboardOverview({
                       }%`,
                     }}
                   />
-                  <div className="flex-1 bg-rose-400" />
+                  <div className="flex-1 bg-[#b85038]" />
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4 lg:col-span-3 lg:grid-cols-1">
-              <div className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-white to-sky-50/70 p-4 shadow-xs">
-                <p className="text-xs font-semibold uppercase tracking-wide text-sky-700/80">
+              <div className="rounded-2xl border border-stone-200 bg-[#f9f8f4] p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
                   Total Produk
                 </p>
-                <p className="mt-1.5 text-2xl font-bold text-slate-900">
+                <p className="mt-1.5 text-2xl font-bold text-zinc-900">
                   {dashboard.total_produk}
                 </p>
-                <p className="text-[11px] text-slate-500">SKU aktif PostgreSQL</p>
+                <p className="text-[11px] text-stone-500">SKU aktif PostgreSQL</p>
               </div>
 
-              <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white to-amber-50/70 p-4 shadow-xs">
-                <p className="text-xs font-semibold uppercase tracking-wide text-amber-700/80">
+              <div className="rounded-2xl border border-[#e6d5c8] bg-[#faf3ef] p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#8c4330]">
                   Stok Menipis (&le; 5)
                 </p>
-                <p className="mt-1.5 text-2xl font-bold text-rose-600">
+                <p className="mt-1.5 text-2xl font-bold text-[#a6442c]">
                   {dashboard.jumlah_stok_menipis}
                 </p>
-                <p className="text-[11px] text-slate-500">Perlu restock segera</p>
+                <p className="text-[11px] text-stone-500">Perlu restock segera</p>
               </div>
             </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs">
+            <div className="rounded-2xl border border-stone-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-slate-900">Peringatan Stok Menipis</h3>
-                <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700">
+                <h3 className="text-sm font-bold text-zinc-900">Peringatan Stok Menipis</h3>
+                <span className="rounded-full bg-[#faf0ee] px-2.5 py-0.5 text-[11px] font-semibold text-[#9d4330]">
                   {dashboard.produk_stok_menipis.length} item
                 </span>
               </div>
               {dashboard.produk_stok_menipis.length === 0 ? (
-                <p className="mt-4 rounded-2xl bg-sky-50/70 p-4 text-sm font-medium text-sky-800">
+                <p className="mt-4 rounded-xl bg-stone-100 p-4 text-sm font-medium text-stone-700">
                   Semua stok produk aman.
                 </p>
               ) : (
@@ -340,20 +336,20 @@ export function DashboardOverview({
                     return (
                       <li
                         key={item.id_produk}
-                        className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 text-sm"
+                        className="rounded-xl border border-stone-200 bg-[#f9f8f4] p-3.5 text-sm"
                       >
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="font-semibold text-slate-800">{item.nama_produk}</p>
-                            <p className="font-mono text-xs text-slate-400">{item.kode_produk}</p>
+                            <p className="font-semibold text-zinc-900">{item.nama_produk}</p>
+                            <p className="font-mono text-xs text-stone-400">{item.kode_produk}</p>
                           </div>
-                          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                          <span className="rounded-full bg-[#f5e3db] px-3 py-1 text-xs font-bold text-[#943f2c]">
                             Sisa {item.stok} {item.satuan}
                           </span>
                         </div>
-                        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-500"
+                            className="h-full rounded-full bg-[#b85038]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -364,15 +360,15 @@ export function DashboardOverview({
               )}
             </div>
 
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs">
+            <div className="rounded-2xl border border-stone-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-slate-900">Transaksi Terbaru</h3>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                <h3 className="text-sm font-bold text-zinc-900">Transaksi Terbaru</h3>
+                <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold text-stone-600">
                   Riwayat Live
                 </span>
               </div>
               {dashboard.transaksi_terbaru.length === 0 ? (
-                <p className="mt-4 rounded-2xl bg-slate-50 p-4 text-sm text-slate-500">
+                <p className="mt-4 rounded-xl bg-stone-50 p-4 text-sm text-stone-500">
                   Belum ada transaksi tercatat.
                 </p>
               ) : (
@@ -380,26 +376,26 @@ export function DashboardOverview({
                   {dashboard.transaksi_terbaru.map((trx) => (
                     <li
                       key={trx.id_transaksi}
-                      className="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50/60 px-4 py-3 text-sm"
+                      className="flex items-center justify-between rounded-xl border border-stone-200 bg-[#f9f8f4] px-4 py-3 text-sm"
                     >
                       <div>
-                        <p className="font-semibold text-slate-800">{trx.kode_transaksi}</p>
+                        <p className="font-semibold text-zinc-900">{trx.kode_transaksi}</p>
                         <div className="mt-1 flex items-center gap-1.5 text-xs">
-                          <span className="rounded-md bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-700">
+                          <span className="rounded bg-stone-200 px-2 py-0.5 font-semibold text-stone-700">
                             {trx.metode_bayar}
                           </span>
                           <span
-                            className={`rounded-md px-2 py-0.5 font-semibold ${
+                            className={`rounded px-2 py-0.5 font-semibold ${
                               trx.status === 'dibatalkan'
-                                ? 'bg-rose-50 text-rose-600'
-                                : 'bg-sky-50 text-sky-700'
+                                ? 'bg-[#faf0ee] text-[#9d4330]'
+                                : 'bg-[#eff2f5] text-[#2c3e50]'
                             }`}
                           >
                             {trx.status}
                           </span>
                         </div>
                       </div>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-zinc-900">
                         {formatRupiah(trx.total_harga)}
                       </span>
                     </li>
