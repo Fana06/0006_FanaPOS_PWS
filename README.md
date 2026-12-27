@@ -39,7 +39,7 @@ FanaPOS REST API (`0006_API_FanaPOS` - Express.js on Vercel / Local)
 | **25 Des 2026** (`21:21 – 21:57 WIB`) | Hari 1 — Pondasi & Gateway | Inisialisasi Next.js 16, Proxy Gateway (`src/proxy.ts`), verifikasi JWT, Rate Limiter, unit test Jest, & draf ERD/Use Case | 12 commit (`7cbac5a` – `cf5f5cb`) | Selesai |
 | **26 Des 2026** (`23:11 WIB`) | Hari 2 — Modul POS, RBAC & Chatbot | Repository layer backend, RBAC (`Pemilik UMKM` vs `Kasir` + `owner_id`), UI Auth/Dashboard/Katalog/Kasir, Chatbot AI OpenRouter, Swagger UI `/api-docs`, & test route | 13 commit (`ef78ca7` – `8122c35`) | Selesai |
 | **27 Des 2026** (`15:26 – 15:59 WIB`) | Hari 3 — Keuangan, Laporan & Postman | Tab Keuangan & Laporan Penjualan, konfigurasi cloud Supabase (`POSTGRES_URL`), pengujian **Postman Desktop Runner** (24/24 passed), & screenshot awal | 12 commit (`b8f9493` – `e0cb4f6`) | Selesai |
-| **27 Des 2026** (`22:18 – 23:31 WIB`) | Hari 4 — Deploy Cloud, Redesign UI & Finalisasi | Deploy live ke Vercel + Supabase, desain workspace sidebar, terminal Kasir visual + Struk Digital, grafik laporan, Export CSV, Chatbot AI pojok kanan bawah (`reasoning: off`), serta ERD & Use Case sesuai SRS | 12+ commit (`e5088eb` – terbaru) | Selesai & Live |
+| **27–28 Des 2026** (`22:18 – 00:42 WIB`) | Hari 4 — Deploy Cloud, Redesign UI & Finalisasi | Deploy live ke Vercel + Supabase, desain workspace sidebar, logo SVG FanaPOS & tema cerah Ocean Sky Blue–Coral (tanpa blok gelap), terminal Kasir visual + Struk Digital, grafik laporan, Export CSV, Chatbot AI pojok kanan bawah (`reasoning: off`), serta ERD & Use Case sesuai SRS | 22 commit (`e5088eb` – terbaru) | Selesai & Live |
 
 ## Hasil Pengujian API dengan Aplikasi Postman Desktop
 
@@ -50,6 +50,8 @@ Seluruh **17 request** dan **24 assertion** pada [FanaPOS_UCP2.postman_collectio
 ![Hasil Collection Runner Postman Desktop (Bagian 2 - Transaksi, Keuangan, Laporan, & Chatbot AI)](screenshots/postman-desktop-runner-2.png)
 
 ## Fitur Aplikasi Web & Screenshot Live (Vercel)
+
+Seluruh tampilan web menggunakan **logo SVG FanaPOS** ([`FanaLogo.tsx`](src/components/FanaLogo.tsx) & [`icon.svg`](src/app/icon.svg)) dan palet cerah **Ocean Sky Blue (`#0EA5E9`) & Coral (`#FF6B6B`)** di atas permukaan putih bersih (`#F4F8FB` / `#FFFFFF`).
 
 ### 1. Autentikasi & Demo RBAC (`Login / Register`)
 Tampilan split-column untuk registrasi `Pemilik UMKM` maupun `Kasir` (dengan linking `owner_email`), login JWT Access + Refresh Token, serta tombol akun demo cepat.
