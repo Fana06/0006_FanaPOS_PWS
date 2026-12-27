@@ -234,7 +234,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
             <button
               type="button"
               onClick={() => void loadReport(startDate, endDate)}
-              className="rounded-xl bg-[#1e293b] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+              className="rounded-xl bg-[#0EA5E9] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0284C7]"
             >
               Terapkan Filter
             </button>
@@ -244,7 +244,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
             type="button"
             onClick={handleExportCsv}
             disabled={!report || report.produk_terlaris.length === 0}
-            className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-50"
+            className="rounded-xl border border-sky-200 bg-[#EFF8FF] px-3.5 py-1.5 text-xs font-semibold text-[#0284c7] hover:bg-sky-100 disabled:opacity-50"
           >
             Export CSV
           </button>
@@ -258,18 +258,18 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
       ) : report ? (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl bg-[#2563eb] p-5 text-white">
-              <p className="text-xs font-semibold uppercase tracking-wide text-blue-100">
+            <div className="rounded-2xl bg-[#0EA5E9] p-5 text-white shadow-sm shadow-sky-200">
+              <p className="text-xs font-semibold uppercase tracking-wide text-sky-50">
                 Total Penjualan
               </p>
               <p className="mt-2.5 text-2xl font-bold">
                 {formatRupiah(report.ringkasan.total_penjualan)}
               </p>
-              <p className="mt-1 text-xs text-blue-100">
+              <p className="mt-1 text-xs text-sky-50">
                 {report.ringkasan.jumlah_transaksi} transaksi selesai
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="rounded-2xl border border-sky-100 bg-white p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Rata-rata Transaksi
               </p>
@@ -278,11 +278,11 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
               </p>
               <p className="mt-1 text-xs text-slate-500">Nilai per struk</p>
             </div>
-            <div className="rounded-2xl border border-blue-200 bg-[#eff6ff] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#1d4ed8]">
+            <div className="rounded-2xl border border-sky-200 bg-[#EFF8FF] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#0369a1]">
                 Laba Bersih
               </p>
-              <p className="mt-2.5 text-2xl font-bold text-[#2563eb]">
+              <p className="mt-2.5 text-2xl font-bold text-[#0284c7]">
                 {formatRupiah(report.ringkasan.laba_bersih)}
               </p>
               <p className="mt-1 text-xs text-slate-500">Pemasukan dikurangi biaya</p>
@@ -313,7 +313,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                       </span>
                       <div className="flex h-28 w-full max-w-[44px] items-end rounded-lg bg-slate-100 p-1">
                         <div
-                          className="w-full rounded bg-[#2563eb] transition-all"
+                          className="w-full rounded-t bg-[#0EA5E9] transition-all"
                           style={{ height: `${barPct}%` }}
                           title={`${d.tanggal}: ${d.jumlah_transaksi} transaksi`}
                         />
@@ -346,7 +346,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                       <li key={item.id_produk} className="space-y-1.5 text-sm">
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#2563eb] text-[11px] font-bold text-white">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#0EA5E9] text-[11px] font-bold text-white">
                               #{idx + 1}
                             </span>
                             <div>
@@ -362,7 +362,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                           <div
-                            className="h-full rounded-full bg-[#2563eb]"
+                            className="h-full rounded-full bg-[#0EA5E9]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -401,7 +401,7 @@ export function SalesReport({ session, onSessionUpdate }: SalesReportProps) {
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                           <div
-                            className="h-full rounded-full bg-[#0284c7]"
+                            className="h-full rounded-full bg-[#FF6B6B]"
                             style={{ width: `${sharePct}%` }}
                           />
                         </div>

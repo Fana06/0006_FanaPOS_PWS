@@ -188,40 +188,40 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
   return (
     <div className="space-y-6">
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="rounded-2xl bg-[#1e293b] p-6 text-white lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+        <div className="rounded-2xl bg-[#0EA5E9] p-6 text-white shadow-sm shadow-sky-200 lg:col-span-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sky-100">
             Saldo Kas Bersih
           </p>
           <p className="mt-2.5 text-3xl font-bold tracking-tight">
             {formatRupiah(meta.saldo_bersih)}
           </p>
-          <div className="mt-4 space-y-1.5 text-xs text-slate-300">
+          <div className="mt-4 space-y-1.5 text-xs text-white/95">
             <div className="flex justify-between">
               <span>Pemasukan ({inflowPct}%)</span>
               <span>Pengeluaran ({100 - inflowPct}%)</span>
             </div>
-            <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-700">
-              <div className="bg-[#38bdf8]" style={{ width: `${inflowPct}%` }} />
-              <div className="flex-1 bg-[#dc2626]" />
+            <div className="flex h-2 w-full overflow-hidden rounded-full bg-sky-700/30">
+              <div className="bg-white" style={{ width: `${inflowPct}%` }} />
+              <div className="flex-1 bg-[#FF6B6B]" />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-blue-200 bg-[#eff6ff] p-6 lg:col-span-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#1d4ed8]">
+        <div className="rounded-2xl border border-sky-200 bg-[#EFF8FF] p-6 lg:col-span-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#0369a1]">
             Total Pemasukan
           </p>
-          <p className="mt-2.5 text-2xl font-bold text-[#2563eb]">
+          <p className="mt-2.5 text-2xl font-bold text-[#0284c7]">
             {formatRupiah(meta.total_pemasukan)}
           </p>
           <p className="mt-1 text-xs text-slate-500">Kas masuk &amp; penjualan</p>
         </div>
 
-        <div className="rounded-2xl border border-red-200 bg-[#fef2f2] p-6 lg:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#b91c1c]">
+        <div className="rounded-2xl border border-rose-200 bg-[#FFF1F2] p-6 lg:col-span-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#be123c]">
             Total Pengeluaran
           </p>
-          <p className="mt-2.5 text-2xl font-bold text-[#dc2626]">
+          <p className="mt-2.5 text-2xl font-bold text-[#FF6B6B]">
             {formatRupiah(meta.total_pengeluaran)}
           </p>
           <p className="mt-1 text-xs text-slate-500">Biaya bahan &amp; operasional</p>
@@ -232,7 +232,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
         <div
           className={`rounded-xl border px-4 py-3 text-sm font-medium ${
             feedback.type === 'ok'
-              ? 'border-blue-200 bg-blue-50 text-blue-800'
+              ? 'border-sky-200 bg-[#EFF8FF] text-[#0369a1]'
               : 'border-red-200 bg-red-50 text-red-700'
           }`}
         >
@@ -293,7 +293,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
           />
           <button
             type="submit"
-            className="rounded-xl bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1d4ed8] sm:w-fit"
+            className="rounded-xl bg-[#FF6B6B] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-rose-200 hover:bg-[#FA5252] sm:w-fit"
           >
             Simpan Catatan
           </button>
@@ -329,7 +329,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
             <button
               type="button"
               onClick={() => void loadFinance(filterJenis, search)}
-              className="rounded-xl bg-[#1e293b] px-3.5 py-1.5 text-xs font-semibold text-white"
+              className="rounded-xl bg-[#0EA5E9] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0284C7]"
             >
               Cari
             </button>
@@ -337,7 +337,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
               type="button"
               onClick={handleExportCsv}
               disabled={records.length === 0}
-              className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-50"
+              className="rounded-xl border border-sky-200 bg-[#EFF8FF] px-3 py-1.5 text-xs font-semibold text-[#0284c7] hover:bg-sky-100 disabled:opacity-50"
             >
               Export CSV
             </button>
@@ -362,7 +362,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                     <span
                       className={`rounded-full px-2 py-0.5 font-semibold ${
                         rec.jenis === 'pemasukan'
-                          ? 'bg-blue-50 text-blue-700'
+                          ? 'bg-[#EFF8FF] text-[#0284c7]'
                           : 'bg-red-50 text-red-700'
                       }`}
                     >
@@ -374,7 +374,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                 <div className="flex items-center gap-3">
                   <span
                     className={`font-bold ${
-                      rec.jenis === 'pemasukan' ? 'text-[#2563eb]' : 'text-[#dc2626]'
+                      rec.jenis === 'pemasukan' ? 'text-[#0284c7]' : 'text-[#e11d48]'
                     }`}
                   >
                     {rec.jenis === 'pemasukan' ? '+' : '-'}

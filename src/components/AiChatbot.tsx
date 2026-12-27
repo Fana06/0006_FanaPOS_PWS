@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FanaLogo } from '@/components/FanaLogo';
 import { AuthSession, saveSession, tryRefreshSession } from '@/lib/client/api';
 
 interface Message {
@@ -195,32 +196,29 @@ export function AiChatbot({
       {isOpen && (
         <section
           aria-label="Asisten Chatbot AI FanaPOS"
-          className={`animate-float-in fixed bottom-20 right-5 z-50 flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl transition-all ${
+          className={`animate-float-in fixed bottom-20 right-5 z-50 flex flex-col overflow-hidden rounded-3xl border border-sky-200 bg-white shadow-xl shadow-sky-500/15 transition-all ${
             isExpanded
               ? 'h-[min(640px,calc(100vh-7rem))] w-[min(680px,calc(100vw-2.5rem))]'
               : 'h-[min(540px,calc(100vh-7rem))] w-[min(420px,calc(100vw-2.5rem))]'
           }`}
         >
-          <div className="bg-[#1e293b] px-4 py-3.5 text-white">
+          <div className="border-b border-sky-100 bg-[#0ea5e9] px-4 py-3.5 text-white">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563eb] text-white">
-                  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
-                  </svg>
+                <div className="rounded-xl bg-white p-1">
+                  <FanaLogo size="sm" showText={false} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold tracking-tight">
+                    <h3 className="text-sm font-bold tracking-tight">
                       Asisten AI FanaPOS
                     </h3>
-                    <span className="inline-flex items-center gap-1 rounded bg-slate-700 px-2 py-0.5 text-[10px] font-medium text-sky-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#ffe4e6]" />
                       SSE Live
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-sky-50">
                     Saran kontekstual &bull; OpenRouter.ai
                   </p>
                 </div>
@@ -234,14 +232,14 @@ export function AiChatbot({
                     setMessages([INITIAL_ASSISTANT_MSG]);
                     setError(null);
                   }}
-                  className="rounded-lg px-2 py-1 text-[11px] font-medium text-slate-300 transition hover:bg-slate-700 disabled:opacity-50"
+                  className="rounded-lg px-2 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20 disabled:opacity-50"
                 >
                   Reset
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsExpanded((prev) => !prev)}
-                  className="rounded-lg px-2 py-1 text-[11px] font-medium text-slate-300 transition hover:bg-slate-700"
+                  className="rounded-lg px-2 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20"
                 >
                   {isExpanded ? 'Kecilkan' : 'Luas'}
                 </button>
@@ -249,7 +247,7 @@ export function AiChatbot({
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Tutup Chatbot AI"
-                  className="rounded-lg p-1.5 text-slate-300 transition hover:bg-slate-700"
+                  className="rounded-lg p-1.5 text-white/90 transition hover:bg-white/20"
                 >
                   <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -265,7 +263,7 @@ export function AiChatbot({
                   type="button"
                   disabled={streaming}
                   onClick={() => void sendPrompt(prompt)}
-                  className="rounded-full border border-slate-600 bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 disabled:opacity-50"
+                  className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/30 disabled:opacity-50"
                 >
                   {prompt}
                 </button>
@@ -273,7 +271,7 @@ export function AiChatbot({
             </div>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#f4f8fb] p-4">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
@@ -284,8 +282,8 @@ export function AiChatbot({
                 <div
                   className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     msg.role === 'user'
-                      ? 'rounded-br-sm bg-[#2563eb] text-white'
-                      : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800'
+                      ? 'rounded-br-sm bg-[#0ea5e9] text-white'
+                      : 'rounded-bl-sm border border-sky-100 bg-white text-slate-800'
                   }`}
                 >
                   {msg.content || (streaming ? 'Sedang menganalisis data toko...' : '')}
@@ -294,7 +292,7 @@ export function AiChatbot({
                   <button
                     type="button"
                     onClick={() => void handleCopy(idx, msg.content)}
-                    className="mt-1 px-1 text-[11px] font-medium text-slate-400 transition hover:text-blue-700"
+                    className="mt-1 px-1 text-[11px] font-medium text-slate-400 transition hover:text-[#0284c7]"
                   >
                     {copiedIdx === idx ? 'Tersalin ✓' : 'Salin jawaban'}
                   </button>
@@ -305,14 +303,14 @@ export function AiChatbot({
           </div>
 
           {error && (
-            <div className="mx-4 mb-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+            <div className="mx-4 mb-2 rounded-xl border border-rose-200 bg-[#fff1f2] px-3 py-2 text-xs font-medium text-rose-700">
               {error}
             </div>
           )}
 
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-slate-200 bg-white p-3"
+            className="flex items-center gap-2 border-t border-sky-100 bg-white p-3"
           >
             <input
               type="text"
@@ -320,12 +318,12 @@ export function AiChatbot({
               onChange={(e) => setInput(e.target.value)}
               disabled={streaming}
               placeholder="Tanya stok, omzet, atau ide promo..."
-              className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:bg-white"
+              className="flex-1 rounded-xl border border-slate-200 bg-[#f4f8fb] px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#0ea5e9] focus:bg-white"
             />
             <button
               type="submit"
               disabled={streaming || !input.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563eb] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#ff6b6b] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#fa5252] disabled:opacity-50"
             >
               {streaming ? 'Mengirim...' : 'Kirim'}
             </button>
@@ -338,9 +336,9 @@ export function AiChatbot({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Tutup Chatbot AI' : 'Buka Chatbot AI'}
-        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 rounded-full border border-blue-700 bg-[#2563eb] px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#1d4ed8] active:scale-[0.98]"
+        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 rounded-full border-2 border-white bg-[#0ea5e9] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:bg-[#0284c7] active:scale-[0.98]"
       >
-        <span className="h-2 w-2 rounded-full bg-sky-200" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ffe4e6]" />
         <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
         </svg>

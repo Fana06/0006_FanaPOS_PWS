@@ -55,7 +55,7 @@ function getCategoryTileStyle(category?: string) {
     return { bg: 'bg-[#fffbeb]', text: 'text-[#b45309]', ring: 'border-amber-200' };
   }
   if (normalized.includes('sembako')) {
-    return { bg: 'bg-[#eff6ff]', text: 'text-[#1d4ed8]', ring: 'border-blue-200' };
+    return { bg: 'bg-[#fff1f2]', text: 'text-[#e11d48]', ring: 'border-rose-200' };
   }
   return { bg: 'bg-slate-100', text: 'text-slate-700', ring: 'border-slate-200' };
 }
@@ -310,7 +310,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
         <div
           className={`rounded-xl border px-4 py-3 text-sm font-medium ${
             feedback.type === 'ok'
-              ? 'border-blue-200 bg-blue-50 text-blue-800'
+              ? 'border-sky-200 bg-[#EFF8FF] text-[#0369a1]'
               : 'border-red-200 bg-red-50 text-red-700'
           }`}
         >
@@ -335,7 +335,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
               value={catalogSearch}
               onChange={(e) => setCatalogSearch(e.target.value)}
               placeholder="Cari produk / kode..."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-blue-600 focus:bg-white sm:w-52"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#0EA5E9] focus:bg-white sm:w-52"
             />
           </div>
 
@@ -347,7 +347,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   selectedCategory === cat
-                    ? 'bg-[#2563eb] text-white'
+                    ? 'bg-[#0EA5E9] text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -376,7 +376,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                       outOfStock
                         ? 'cursor-not-allowed border-slate-200 bg-slate-50 opacity-60'
                         : inCart
-                        ? 'border-[#2563eb] bg-blue-50/40 ring-1 ring-[#2563eb]'
+                        ? 'border-[#0EA5E9] bg-[#EFF8FF]/70 ring-1 ring-[#0EA5E9]'
                         : 'border-slate-200 bg-white hover:border-blue-300'
                     }`}
                   >
@@ -404,14 +404,14 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
-                      <span className="text-sm font-bold text-[#2563eb]">
+                      <span className="text-sm font-bold text-[#0284c7]">
                         {formatRupiah(p.harga)}
                       </span>
                       <span
                         className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                           inCart
-                            ? 'bg-[#2563eb] text-white'
-                            : 'bg-blue-50 text-blue-700 group-hover:bg-[#2563eb] group-hover:text-white'
+                            ? 'bg-[#0EA5E9] text-white'
+                            : 'bg-[#EFF8FF] text-[#0284c7] group-hover:bg-[#0EA5E9] group-hover:text-white'
                         }`}
                       >
                         {inCart ? `${inCart.jumlah}x` : '+ Tambah'}
@@ -458,7 +458,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                       <p className="truncate font-semibold text-slate-900">{item.nama_produk}</p>
                       <p className="text-slate-500">
                         {formatRupiah(item.harga)} &times; {item.jumlah} ={' '}
-                        <span className="font-semibold text-blue-700">
+                        <span className="font-semibold text-[#0284c7]">
                           {formatRupiah(item.harga * item.jumlah)}
                         </span>
                       </p>
@@ -485,16 +485,16 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
               </ul>
             )}
 
-            <div className="rounded-xl bg-[#1e293b] p-4 text-white">
+            <div className="rounded-xl border border-sky-200 bg-[#EFF8FF] p-4 text-slate-800">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-300">Total Tagihan</span>
-                <span className="text-xs text-sky-300">{cart.length} jenis item</span>
+                <span className="text-xs font-semibold text-[#0369a1]">Total Tagihan</span>
+                <span className="text-xs font-medium text-[#0284c7]">{cart.length} jenis item</span>
               </div>
-              <p className="mt-1 text-2xl font-bold tracking-tight">
+              <p className="mt-1 text-2xl font-bold tracking-tight text-[#0284c7]">
                 {formatRupiah(totalBelanja)}
               </p>
               {cart.length > 0 && metode === 'Tunai' && nominalBayarNum >= totalBelanja && (
-                <p className="mt-1 text-xs text-sky-200">
+                <p className="mt-1 text-xs font-medium text-[#0284c7]">
                   Estimasi Kembalian: {formatRupiah(estimasiKembalian)}
                 </p>
               )}
@@ -508,7 +508,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                 <select
                   value={metode}
                   onChange={(e) => setMetode(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-600"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#0EA5E9]"
                 >
                   <option value="Tunai">Tunai</option>
                   <option value="QRIS">QRIS</option>
@@ -525,7 +525,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                   value={jumlahBayar}
                   onChange={(e) => setJumlahBayar(e.target.value)}
                   placeholder={`${totalBelanja}`}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-600"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#0EA5E9]"
                 />
               </div>
             </div>
@@ -535,7 +535,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                 <button
                   type="button"
                   onClick={() => setJumlahBayar(String(totalBelanja))}
-                  className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100"
+                  className="rounded-lg border border-sky-200 bg-[#EFF8FF] px-2.5 py-1 text-[11px] font-semibold text-[#0284c7] hover:bg-sky-100"
                 >
                   Uang Pas
                 </button>
@@ -555,7 +555,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
             <button
               type="submit"
               disabled={cart.length === 0}
-              className="w-full rounded-xl bg-[#2563eb] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] disabled:opacity-50"
+              className="w-full rounded-xl bg-[#FF6B6B] px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-rose-200 transition hover:bg-[#FA5252] disabled:opacity-50"
             >
               Proses Pembayaran ({formatRupiah(totalBelanja)})
             </button>
@@ -569,7 +569,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
           <div className="animate-float-in w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
             <div className="flex items-center justify-between border-b border-dashed border-slate-300 pb-4">
               <div>
-                <span className="rounded bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">
+                <span className="rounded bg-[#EFF8FF] px-2.5 py-0.5 text-[11px] font-bold text-[#0284c7]">
                   Struk Digital FanaPOS
                 </span>
                 <h4 className="mt-1.5 text-base font-bold text-slate-900">
@@ -610,7 +610,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                 <span>Bayar ({receiptModal.metode_bayar})</span>
                 <span>{formatRupiah(receiptModal.jumlah_bayar)}</span>
               </div>
-              <div className="flex justify-between text-xs font-semibold text-blue-700">
+              <div className="flex justify-between text-xs font-semibold text-[#0284c7]">
                 <span>Kembalian</span>
                 <span>{formatRupiah(receiptModal.kembalian)}</span>
               </div>
@@ -627,7 +627,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="rounded-xl bg-[#2563eb] py-2.5 text-xs font-semibold text-white hover:bg-[#1d4ed8]"
+                className="rounded-xl bg-[#0EA5E9] py-2.5 text-xs font-semibold text-white hover:bg-[#0284C7]"
               >
                 Cetak Struk
               </button>
@@ -666,7 +666,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
             <button
               type="button"
               onClick={() => void loadData(searchHistory, statusFilter)}
-              className="rounded-xl bg-[#1e293b] px-3.5 py-1.5 text-xs font-semibold text-white"
+              className="rounded-xl bg-[#0EA5E9] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0284C7]"
             >
               Cari
             </button>
@@ -692,7 +692,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                       className={`rounded px-2 py-0.5 font-semibold ${
                         trx.status === 'dibatalkan'
                           ? 'bg-red-50 text-red-700'
-                          : 'bg-blue-50 text-blue-700'
+                          : 'bg-[#EFF8FF] text-[#0284c7]'
                       }`}
                     >
                       {trx.status}

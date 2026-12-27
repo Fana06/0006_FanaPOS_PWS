@@ -5,6 +5,7 @@ import { ReactNode, useState, useSyncExternalStore } from 'react';
 import { AiChatbot } from '@/components/AiChatbot';
 import { AuthPanel } from '@/components/AuthPanel';
 import { DashboardOverview } from '@/components/DashboardOverview';
+import { FanaLogo } from '@/components/FanaLogo';
 import { FinanceManager } from '@/components/FinanceManager';
 import { PosCashier } from '@/components/PosCashier';
 import { ProductCatalog } from '@/components/ProductCatalog';
@@ -115,38 +116,27 @@ export default function HomePage() {
     );
   }
 
-  const initials = session.user.nama_lengkap
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('');
-
   const currentTabMeta = TABS.find((t) => t.key === activeTab) ?? TABS[0];
 
   return (
     <div className="min-h-screen lg:flex">
-      {/* Desktop Dark Slate Sidebar (referensi Jagowebdev / Web POS standar) */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between lg:bg-[#1e293b] lg:p-5 lg:text-white">
+      {/* Bright White & Airy Sky Sidebar (Zero Dark Backgrounds) */}
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-sky-100 lg:bg-white lg:p-5">
         <div>
-          <div className="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800/80 p-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2563eb] text-sm font-bold text-white">
-              {initials || 'FP'}
-            </div>
-            <div className="min-w-0">
-              <h1 className="truncate text-sm font-bold tracking-tight text-white">
-                {session.user.nama_usaha}
-              </h1>
-              <span className="mt-0.5 inline-block rounded bg-slate-700 px-2 py-0.5 text-[10px] font-medium text-sky-300">
+          <div className="rounded-2xl border border-sky-100 bg-[#eff8ff] p-3.5">
+            <FanaLogo size="md" subtitle={session.user.nama_usaha} />
+            <div className="mt-2.5 flex items-center justify-between border-t border-sky-200/60 pt-2">
+              <span className="text-[11px] font-medium text-slate-500">Peran Aktif</span>
+              <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#0284c7] ring-1 ring-sky-200">
                 {session.user.role}
               </span>
             </div>
           </div>
 
-          <p className="mt-6 mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <p className="mt-6 mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Menu Utama
           </p>
-          <nav className="space-y-1">
+          <nav className="space-y-1.5">
             {TABS.map((tab) => {
               const active = activeTab === tab.key;
               return (
@@ -154,26 +144,26 @@ export default function HomePage() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                  className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition ${
                     active
-                      ? 'bg-[#2563eb] text-white'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-[#e0f2fe] text-[#0369a1] ring-1 ring-[#bae6fd]'
+                      : 'text-slate-600 hover:bg-sky-50/70 hover:text-slate-900'
                   }`}
                 >
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                       active
-                        ? 'bg-blue-700 text-white'
-                        : 'bg-slate-800 text-slate-300'
+                        ? 'bg-[#0ea5e9] text-white'
+                        : 'bg-slate-100 text-slate-500'
                     }`}
                   >
                     {tab.icon}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold">{tab.label}</p>
+                    <p className="truncate text-xs font-bold">{tab.label}</p>
                     <p
                       className={`truncate text-[11px] ${
-                        active ? 'text-blue-100' : 'text-slate-400'
+                        active ? 'text-[#0284c7]' : 'text-slate-400'
                       }`}
                     >
                       {tab.subtitle}
@@ -185,24 +175,24 @@ export default function HomePage() {
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-slate-700/80 pt-4">
-          <div className="rounded-xl bg-slate-800/70 p-3">
-            <p className="truncate text-xs font-semibold text-white">
+        <div className="space-y-3 border-t border-slate-100 pt-4">
+          <div className="rounded-2xl border border-slate-100 bg-[#f4f8fb] p-3">
+            <p className="truncate text-xs font-bold text-slate-800">
               {session.user.nama_lengkap}
             </p>
-            <p className="truncate text-[11px] text-slate-400">{session.user.email}</p>
+            <p className="truncate text-[11px] text-slate-500">{session.user.email}</p>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <Link
               href="/api-docs"
-              className="flex items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-xs font-semibold text-sky-300 transition hover:bg-slate-700"
+              className="flex items-center justify-center rounded-xl border border-sky-200 bg-[#eff8ff] px-3 py-2 text-xs font-semibold text-[#0284c7] transition hover:bg-sky-100"
             >
               Swagger UI
             </Link>
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="rounded-lg border border-slate-600 bg-transparent px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-800"
+              className="rounded-xl border border-rose-200 bg-[#fff1f2] px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-100"
             >
               Logout
             </button>
@@ -213,32 +203,23 @@ export default function HomePage() {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile/Tablet Header */}
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white lg:hidden">
+        <header className="sticky top-0 z-30 border-b border-sky-100 bg-white lg:hidden">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2563eb] text-xs font-bold text-white">
-                {initials || 'FP'}
-              </div>
-              <div className="min-w-0">
-                <h1 className="truncate text-sm font-bold text-slate-900">
-                  {session.user.nama_usaha}
-                </h1>
-                <p className="truncate text-[11px] text-slate-500">
-                  {session.user.role} &bull; {session.user.nama_lengkap}
-                </p>
-              </div>
-            </div>
+            <FanaLogo
+              size="sm"
+              subtitle={`${session.user.nama_usaha} • ${session.user.role}`}
+            />
             <div className="flex items-center gap-1.5">
               <Link
                 href="/api-docs"
-                className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700"
+                className="rounded-xl border border-sky-200 bg-[#eff8ff] px-2.5 py-1.5 text-xs font-semibold text-[#0284c7]"
               >
                 Swagger
               </Link>
               <button
                 type="button"
                 onClick={() => void handleLogout()}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+                className="rounded-xl border border-rose-200 bg-[#fff1f2] px-2.5 py-1.5 text-xs font-semibold text-rose-600"
               >
                 Logout
               </button>
@@ -250,10 +231,10 @@ export default function HomePage() {
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   activeTab === tab.key
-                    ? 'bg-[#2563eb] text-white'
-                    : 'bg-slate-100 text-slate-700'
+                    ? 'bg-[#0ea5e9] text-white'
+                    : 'bg-slate-100 text-slate-600'
                 }`}
               >
                 {tab.icon}
@@ -264,17 +245,17 @@ export default function HomePage() {
         </header>
 
         {/* Desktop Header */}
-        <div className="hidden border-b border-slate-200 bg-white px-8 py-4 lg:flex lg:items-center lg:justify-between">
+        <div className="hidden border-b border-sky-100 bg-white/90 px-8 py-4 backdrop-blur-xs lg:flex lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-slate-900">
+            <h1 className="text-lg font-bold tracking-tight text-slate-800">
               {currentTabMeta.label}
-            </h2>
+            </h1>
             <p className="text-xs text-slate-500">{currentTabMeta.subtitle}</p>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-600">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-semibold text-blue-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-              FanaPOS Gateway UCP 2
+          <div className="flex items-center gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-[#eff8ff] px-3 py-1 font-semibold text-[#0284c7]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff6b6b]" />
+              {session.user.nama_usaha} &bull; Gateway Aktif
             </span>
           </div>
         </div>
