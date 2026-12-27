@@ -9,7 +9,7 @@ Proyek akhir mata kuliah **Pengembangan Web Service (PWS)** yang mengintegrasika
 - **Vercel Deployment URL (Backend REST API)**: `https://0006-api-fana-pos.vercel.app`
 - **Gateway Health Endpoint**: `https://0006-fana-pos-pws.vercel.app/api/gateway/health`
 - **Swagger UI Documentation**: `https://0006-fana-pos-pws.vercel.app/api-docs` (OpenAPI JSON: `/api/openapi.json`) & `https://0006-api-fana-pos.vercel.app/api-docs`
-- **ERD & Use Case Diagram**: [docs/ERD_dan_UseCase.md](docs/ERD_dan_UseCase.md) | Dokumen siap unggah Google Docs: [docs/FanaPOS_ERD_dan_UseCase.docx](docs/FanaPOS_ERD_dan_UseCase.docx)
+- **ERD & Use Case Diagram (G-Docs)**: https://docs.google.com/document/d/1NLFtd1ywDM8LYOtWkAKnVRvhzuY3EUGX/edit?usp=sharing&ouid=100526897891399418510&rtpof=true&sd=true | Markdown: [docs/ERD_dan_UseCase.md](docs/ERD_dan_UseCase.md) | Dokumen `.docx`: [docs/FanaPOS_ERD_dan_UseCase.docx](docs/FanaPOS_ERD_dan_UseCase.docx)
 - **Postman Collection**: [docs/FanaPOS_UCP2.postman_collection.json](docs/FanaPOS_UCP2.postman_collection.json)
 
 ## Arsitektur Sistem
