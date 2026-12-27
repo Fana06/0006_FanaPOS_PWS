@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { FanaLogo } from '@/components/FanaLogo';
-import { AuthSession, saveSession, tryRefreshSession } from '@/lib/client/api';
+import { AuthSession, refreshSessionOnce, saveSession } from '@/lib/client/api';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -111,7 +111,7 @@ export function AiChatbot({
       });
 
       if (response.status === 401 && activeSession.refresh_token) {
-        const refreshed = await tryRefreshSession(activeSession);
+        const refreshed = await refreshSessionOnce(activeSession);
         if (refreshed) {
           activeSession = refreshed;
           onSessionUpdate?.(refreshed);

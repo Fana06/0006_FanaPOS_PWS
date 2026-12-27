@@ -37,6 +37,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
 
   const [newKatNama, setNewKatNama] = useState('');
   const [newKatDesc, setNewKatDesc] = useState('');
+  const [editingCatId, setEditingCatId] = useState<number | null>(null);
 
   const [editingId, setEditingId] = useState<number | null>(null);
   const [kode, setKode] = useState('');
@@ -136,14 +137,31 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
     );
   }
 
+  function resetCategoryForm() {
+    setEditingCatId(null);
+    setNewKatNama('');
+    setNewKatDesc('');
+  }
+
+  function startEditCategory(cat: Kategori) {
+    setEditingCatId(cat.id_kategori);
+    setNewKatNama(cat.nama_kategori);
+    setNewKatDesc(cat.deskripsi || '');
+    setFeedback(null);
+  }
+
   async function handleAddCategory(e: FormEvent) {
     e.preventDefault();
     setFeedback(null);
 
+    const isEditingCat = editingCatId !== null;
+    const url = isEditingCat ? `/api/pos/kategori/${editingCatId}` : '/api/pos/kategori';
+    const method = isEditingCat ? 'PUT' : 'POST';
+
     const res = await apiFetch<Kategori>(
-      '/api/pos/kategori',
+      url,
       {
-        method: 'POST',
+        method,
         body: JSON.stringify({
           nama_kategori: newKatNama,
           deskripsi: newKatDesc || undefined,
@@ -156,14 +174,38 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
     if (!res.body.success) {
       setFeedback({
         type: 'err',
-        text: `${res.status} - ${res.body.message || 'Gagal menambah kategori'}`,
+        text: `${res.status} - ${res.body.message || 'Gagal menyimpan kategori'}`,
       });
       return;
     }
 
-    setNewKatNama('');
-    setNewKatDesc('');
-    setFeedback({ type: 'ok', text: 'Kategori baru berhasil ditambahkan' });
+    resetCategoryForm();
+    setFeedback({
+      type: 'ok',
+      text: isEditingCat
+        ? 'Perubahan kategori berhasil disimpan'
+        : 'Kategori baru berhasil ditambahkan',
+    });
+    await loadCatalog();
+  }
+
+  async function handleDeleteCategory(id: number) {
+    setFeedback(null);
+    const res = await apiFetch(
+      `/api/pos/kategori/${id}`,
+      { method: 'DELETE' },
+      session,
+      onSessionUpdate
+    );
+    if (!res.body.success) {
+      setFeedback({
+        type: 'err',
+        text: `${res.status} - ${res.body.message || 'Gagal menghapus kategori'}`,
+      });
+      return;
+    }
+    if (editingCatId === id) resetCategoryForm();
+    setFeedback({ type: 'ok', text: 'Kategori berhasil dihapus' });
     await loadCatalog();
   }
 
@@ -250,6 +292,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
     await loadCatalog();
   }
 
+  const isOwner = session.user.role === 'Pemilik UMKM';
   const totalUnits = products.reduce((sum, p) => sum + Number(p.stok), 0);
   const totalInventoryValue = products.reduce(
     (sum, p) => sum + Number(p.harga) * Number(p.stok),
@@ -301,10 +344,32 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
         </div>
       )}
 
+      {!isOwner && (
+        <div className="rounded-2xl border border-amber-200 bg-[#fffbeb] px-4 py-3 text-xs font-medium text-amber-800">
+          Mode Lihat &amp; Pencarian (Role <span className="font-bold">{session.user.role}</span>): Perubahan kategori, produk, dan stok hanya diizinkan untuk Pemilik UMKM (RBAC).
+        </div>
+      )}
+
+      {isOwner && (
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h3 className="text-sm font-bold text-slate-900">Tambah Kategori</h3>
-          <p className="mt-0.5 text-xs text-slate-500">RBAC: Pemilik UMKM</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900">
+                {editingCatId !== null ? 'Edit Kategori' : 'Tambah Kategori'}
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-500">RBAC: Pemilik UMKM</p>
+            </div>
+            {editingCatId !== null && (
+              <button
+                type="button"
+                onClick={resetCategoryForm}
+                className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-200"
+              >
+                Batal
+              </button>
+            )}
+          </div>
           <form onSubmit={handleAddCategory} className="mt-4 space-y-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-600">
@@ -335,9 +400,43 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
               type="submit"
               className="w-full rounded-xl bg-[#0EA5E9] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0284C7]"
             >
-              Simpan Kategori
+              {editingCatId !== null ? 'Perbarui Kategori' : 'Simpan Kategori'}
             </button>
           </form>
+
+          {categories.length > 0 && (
+            <div className="mt-4 border-t border-slate-100 pt-3">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                Kategori Terdaftar ({categories.length})
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {categories.map((cat) => (
+                  <span
+                    key={cat.id_kategori}
+                    className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-[#EFF8FF] px-2.5 py-1 text-[11px] font-semibold text-[#0369a1]"
+                  >
+                    <span>{cat.nama_kategori}</span>
+                    <button
+                      type="button"
+                      onClick={() => startEditCategory(cat)}
+                      title={`Edit ${cat.nama_kategori}`}
+                      className="rounded px-1 text-[#0284c7] hover:bg-sky-200/60"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteCategory(cat.id_kategori)}
+                      title={`Hapus ${cat.nama_kategori}`}
+                      className="rounded px-1 text-rose-600 hover:bg-rose-100"
+                    >
+                      &times;
+                    </button>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2">
@@ -461,6 +560,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
           </form>
         </div>
       </div>
+      )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -533,7 +633,7 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                 <th className="py-2.5 pr-3">Kategori</th>
                 <th className="py-2.5 pr-3">Harga</th>
                 <th className="py-2.5 pr-3">Stok</th>
-                <th className="py-2.5 text-right">Aksi</th>
+                {isOwner && <th className="py-2.5 text-right">Aksi</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -560,45 +660,48 @@ export function ProductCatalog({ session, onSessionUpdate }: ProductCatalogProps
                       {p.stok} {p.satuan}
                     </span>
                   </td>
-                  <td className="py-3 text-right">
-                    <div className="inline-flex flex-wrap justify-end gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => void adjustStock(p.id_produk, 5)}
-                        className="rounded-lg border border-sky-200 bg-[#EFF8FF] px-2 py-1 text-xs font-semibold text-[#0284c7] hover:bg-sky-100"
-                      >
-                        +5
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void adjustStock(p.id_produk, 1)}
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                      >
-                        +1
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void adjustStock(p.id_produk, -1)}
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                      >
-                        -1
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => startEditProduct(p)}
-                        className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void deleteProduct(p.id_produk)}
-                        className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-100"
-                      >
-                        Hapus
-                      </button>
-                    </div>
-                  </td>
+                  {isOwner && (
+                    <td className="py-3 text-right">
+                      <div className="inline-flex flex-wrap justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => void adjustStock(p.id_produk, 5)}
+                          className="rounded-lg border border-sky-200 bg-[#EFF8FF] px-2 py-1 text-xs font-semibold text-[#0284c7] hover:bg-sky-100"
+                        >
+                          +5
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void adjustStock(p.id_produk, 1)}
+                          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        >
+                          +1
+                        </button>
+                        <button
+                          type="button"
+                          disabled={p.stok <= 0}
+                          onClick={() => void adjustStock(p.id_produk, -1)}
+                          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                        >
+                          -1
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => startEditProduct(p)}
+                          className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void deleteProduct(p.id_produk)}
+                          className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-100"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

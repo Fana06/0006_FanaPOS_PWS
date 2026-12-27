@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { FanaLogo } from '@/components/FanaLogo';
 
 declare global {
   interface Window {
@@ -51,29 +52,27 @@ export default function ApiDocsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="border-b border-slate-200 bg-slate-900 px-4 py-3 text-white">
+    <div className="min-h-screen bg-[#f4f8fb]">
+      <div className="border-b border-sky-100 bg-white px-4 py-3.5 text-slate-800">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-sm font-semibold">
-              FanaPOS Swagger UI (`/api-docs`)
-            </h1>
-            <p className="text-xs text-slate-300">
-              OpenAPI 3.0.3 &bull; Mendukung Bearer Token Authorization &amp; Try it out
-            </p>
+          <div className="flex items-center gap-3">
+            <FanaLogo size="sm" subtitle="OpenAPI 3.0.3 • BearerAuth" />
+            <span className="hidden rounded-full border border-sky-200 bg-[#eff8ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#0284c7] sm:inline-block">
+              /api-docs
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <a
               href="/api/openapi.json"
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800"
+              className="rounded-xl border border-sky-200 bg-[#eff8ff] px-3 py-1.5 text-xs font-semibold text-[#0284c7] transition hover:bg-sky-100"
             >
               Raw OpenAPI JSON
             </a>
             <Link
               href="/"
-              className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+              className="rounded-xl bg-[#0ea5e9] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0284c7]"
             >
               Kembali ke Web App
             </Link>

@@ -17,7 +17,7 @@ async function fetchUmkmLiveContext(
   const sections: string[] = [];
 
   try {
-    const [dashRes, prodRes] = await Promise.all([
+    const [dashRes, prodRes, salesRes] = await Promise.all([
       role === 'Pemilik UMKM'
         ? fetch(`${apiBaseUrl}/laporan/dashboard`, {
             headers,
@@ -30,12 +30,34 @@ async function fetchUmkmLiveContext(
         cache: 'no-store',
         signal: AbortSignal.timeout(4000),
       }),
+      role === 'Pemilik UMKM'
+        ? fetch(`${apiBaseUrl}/laporan/penjualan`, {
+            headers,
+            cache: 'no-store',
+            signal: AbortSignal.timeout(4000),
+          })
+        : Promise.resolve(null),
     ]);
 
     if (dashRes?.ok) {
       const dashJson = await dashRes.json();
       if (dashJson?.data) {
         sections.push(`Ringkasan Dashboard UMKM: ${JSON.stringify(dashJson.data)}`);
+      }
+    }
+
+    if (salesRes?.ok) {
+      const salesJson = await salesRes.json();
+      if (salesJson?.data) {
+        sections.push(
+          `Ringkasan Laporan Penjualan: ${JSON.stringify({
+            ringkasan: salesJson.data.ringkasan,
+            metode_bayar: salesJson.data.metode_bayar,
+            produk_terlaris: Array.isArray(salesJson.data.produk_terlaris)
+              ? salesJson.data.produk_terlaris.slice(0, 5)
+              : [],
+          })}`
+        );
       }
     }
 
@@ -62,12 +84,40 @@ async function fetchUmkmLiveContext(
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const messages = body?.messages as ChatMessage[] | undefined;
+    let body: { messages?: ChatMessage[] };
+    try {
+      body = (await request.json()) as { messages?: ChatMessage[] };
+    } catch {
+      return NextResponse.json(
+        { success: false, message: 'Body request harus berupa JSON yang valid' },
+        { status: 400 }
+      );
+    }
+
+    const messages = body?.messages;
 
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json(
         { success: false, message: 'Field messages harus berupa array non-kosong' },
+        { status: 400 }
+      );
+    }
+
+    const hasInvalidMessage = messages.some(
+      (m) =>
+        !m ||
+        typeof m !== 'object' ||
+        !['system', 'user', 'assistant'].includes(m.role) ||
+        typeof m.content !== 'string' ||
+        m.content.trim().length === 0
+    );
+
+    if (hasInvalidMessage) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Setiap item messages harus memiliki role valid dan content teks non-kosong',
+        },
         { status: 400 }
       );
     }

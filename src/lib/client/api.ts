@@ -51,6 +51,11 @@ export function formatRupiah(value: number | string | undefined): string {
   }).format(Number.isFinite(num) ? num : 0);
 }
 
+let refreshInFlight: {
+  token: string;
+  promise: Promise<AuthSession | null>;
+} | null = null;
+
 export async function tryRefreshSession(current: AuthSession): Promise<AuthSession | null> {
   try {
     const res = await fetch('/api/pos/auth/refresh', {
@@ -78,6 +83,31 @@ export async function tryRefreshSession(current: AuthSession): Promise<AuthSessi
   }
 }
 
+export async function refreshSessionOnce(current: AuthSession): Promise<AuthSession | null> {
+  const latest = loadSession();
+  if (
+    latest &&
+    latest.refresh_token &&
+    latest.refresh_token !== current.refresh_token &&
+    latest.access_token !== current.access_token
+  ) {
+    return latest;
+  }
+
+  if (refreshInFlight && refreshInFlight.token === current.refresh_token) {
+    return refreshInFlight.promise;
+  }
+
+  const promise = tryRefreshSession(current).finally(() => {
+    if (refreshInFlight?.promise === promise) {
+      refreshInFlight = null;
+    }
+  });
+
+  refreshInFlight = { token: current.refresh_token, promise };
+  return promise;
+}
+
 export async function apiFetch<T = unknown>(
   path: string,
   options: RequestInit = {},
@@ -95,7 +125,7 @@ export async function apiFetch<T = unknown>(
   let res = await fetch(path, { ...options, headers });
 
   if (res.status === 401 && session?.refresh_token && !path.includes('/auth/refresh')) {
-    const refreshed = await tryRefreshSession(session);
+    const refreshed = await refreshSessionOnce(session);
     if (refreshed) {
       onSessionUpdate?.(refreshed);
       headers.set('Authorization', `Bearer ${refreshed.access_token}`);

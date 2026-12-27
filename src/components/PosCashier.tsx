@@ -189,6 +189,16 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
     setFeedback(null);
     if (cart.length === 0) return;
 
+    if (metode === 'Tunai' && jumlahBayar.trim() && nominalBayarNum < totalBelanja) {
+      setFeedback({
+        type: 'err',
+        text: `Nominal bayar tunai (${formatRupiah(
+          nominalBayarNum
+        )}) kurang dari total tagihan (${formatRupiah(totalBelanja)}).`,
+      });
+      return;
+    }
+
     const payload: Record<string, unknown> = {
       metode_bayar: metode,
       items: cart.map((item) => ({
@@ -703,7 +713,7 @@ export function PosCashier({ session, onSessionUpdate }: PosCashierProps) {
                   <span className="font-bold text-slate-900">
                     {formatRupiah(trx.total_harga)}
                   </span>
-                  {trx.status === 'selesai' && (
+                  {trx.status === 'selesai' && session.user.role === 'Pemilik UMKM' && (
                     <button
                       type="button"
                       onClick={() => void handleCancelTransaction(trx.id_transaksi)}

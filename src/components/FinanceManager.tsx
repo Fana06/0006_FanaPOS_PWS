@@ -45,6 +45,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
   const [jenis, setJenis] = useState<'pemasukan' | 'pengeluaran'>('pengeluaran');
   const [jumlah, setJumlah] = useState('');
   const [keterangan, setKeterangan] = useState('');
+  const [editingId, setEditingId] = useState<number | null>(null);
   const [rbacError, setRbacError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
@@ -119,14 +120,33 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
     );
   }
 
+  function resetRecordForm() {
+    setEditingId(null);
+    setJenis('pengeluaran');
+    setJumlah('');
+    setKeterangan('');
+  }
+
+  function startEditRecord(rec: FinanceRecord) {
+    setEditingId(rec.id_catatan);
+    setJenis(rec.jenis);
+    setJumlah(String(rec.jumlah));
+    setKeterangan(rec.keterangan);
+    setFeedback(null);
+  }
+
   async function handleAddRecord(e: FormEvent) {
     e.preventDefault();
     setFeedback(null);
 
+    const isEditing = editingId !== null;
+    const url = isEditing ? `/api/pos/keuangan/${editingId}` : '/api/pos/keuangan';
+    const method = isEditing ? 'PUT' : 'POST';
+
     const res = await apiFetch<FinanceRecord>(
-      '/api/pos/keuangan',
+      url,
       {
-        method: 'POST',
+        method,
         body: JSON.stringify({
           jenis,
           jumlah: Number(jumlah),
@@ -145,9 +165,13 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
       return;
     }
 
-    setJumlah('');
-    setKeterangan('');
-    setFeedback({ type: 'ok', text: 'Catatan keuangan berhasil disimpan' });
+    resetRecordForm();
+    setFeedback({
+      type: 'ok',
+      text: isEditing
+        ? 'Catatan keuangan berhasil diperbarui'
+        : 'Catatan keuangan berhasil disimpan',
+    });
     await loadFinance();
   }
 
@@ -244,10 +268,19 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-slate-900">
-              Catat Pemasukan / Pengeluaran
+              {editingId !== null ? 'Edit Catatan Keuangan' : 'Catat Pemasukan / Pengeluaran'}
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">RBAC: Pemilik UMKM</p>
           </div>
+          {editingId !== null && (
+            <button
+              type="button"
+              onClick={resetRecordForm}
+              className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-200"
+            >
+              Batal Edit
+            </button>
+          )}
           <div className="flex flex-wrap gap-1.5">
             {EXPENSE_PRESETS.map((preset) => (
               <button
@@ -295,7 +328,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
             type="submit"
             className="rounded-xl bg-[#FF6B6B] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-rose-200 hover:bg-[#FA5252] sm:w-fit"
           >
-            Simpan Catatan
+            {editingId !== null ? 'Perbarui Catatan' : 'Simpan Catatan'}
           </button>
         </form>
       </div>
@@ -371,7 +404,7 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                     {rec.kode_transaksi ? ` (${rec.kode_transaksi})` : ''}
                   </p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                   <span
                     className={`font-bold ${
                       rec.jenis === 'pemasukan' ? 'text-[#0284c7]' : 'text-[#e11d48]'
@@ -380,6 +413,15 @@ export function FinanceManager({ session, onSessionUpdate }: FinanceManagerProps
                     {rec.jenis === 'pemasukan' ? '+' : '-'}
                     {formatRupiah(rec.jumlah)}
                   </span>
+                  {!rec.id_transaksi && (
+                    <button
+                      type="button"
+                      onClick={() => startEditRecord(rec)}
+                      className="rounded-lg border border-sky-200 bg-[#EFF8FF] px-2.5 py-1 text-xs font-semibold text-[#0284c7] hover:bg-sky-100"
+                    >
+                      Edit
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => void handleDeleteRecord(rec.id_catatan)}
